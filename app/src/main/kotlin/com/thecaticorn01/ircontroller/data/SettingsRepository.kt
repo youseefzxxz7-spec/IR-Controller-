@@ -16,7 +16,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
-enum class ThemeMode(val displayName: String) { SYSTEM("System default"), LIGHT("Light"), DARK("Dark") }
+enum class ThemeMode(val displayName: String) { SYSTEM("افتراضي النظام"), LIGHT("فاتح"), DARK("داكن") }
 
 enum class RemoteDisplayMode { KEYPAD, LIST }
 
