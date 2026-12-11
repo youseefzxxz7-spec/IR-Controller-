@@ -98,7 +98,7 @@ fun DatabaseSettingsScreen(onBack: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Databases") },
+                title = { Text("قواعد البيانات") },
                 navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
             )
         },
@@ -299,8 +299,8 @@ private fun AddSourceDialog(onDismiss: () -> Unit) {
                     }
                     onDismiss()
                 },
-            ) { Text("Add source") }
+            ) { Text("إضافة مصدر") }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("إلغاء") } },
     )
 }
