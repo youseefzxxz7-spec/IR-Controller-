@@ -80,9 +80,9 @@ fun PreviewScreen(entryId: String, onBack: (() -> Unit)?) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(entry?.title ?: "Remote", maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                title = { Text(entry?.title ?: "جهاز التحكم", maxLines = 1, overflow = TextOverflow.Ellipsis) },
                 navigationIcon = {
-                    if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") }
+                    if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "رجوع") }
                 },
                 actions = { BlasterStatusButton() },
             )
@@ -90,13 +90,13 @@ fun PreviewScreen(entryId: String, onBack: (() -> Unit)?) {
     ) { padding ->
         Box(Modifier.padding(padding).fillMaxSize()) {
             if (entry == null) {
-                EmptyState(Icons.Rounded.SettingsRemote, "Remote not found", "The database index changed. Search again to find it.")
+                EmptyState(Icons.Rounded.SettingsRemote, "لم يتم العثور على جهاز التحكم", "تغيّر فهرس قاعدة البيانات. أعد البحث للعثور عليه.")
                 return@Box
             }
             when (val state = previews[entry.id]) {
                 is PreviewState.Loaded -> Loaded(entry, state.result)
-                is PreviewState.Failed -> EmptyState(Icons.Rounded.CloudOff, "Couldn’t load remote", state.message) {
-                    Button(onClick = { scope.launch { database.loadPreview(entry, force = true) } }) { Text("Try again") }
+                is PreviewState.Failed -> EmptyState(Icons.Rounded.CloudOff, "تعذّر تحميل جهاز التحكم", state.message) {
+                    Button(onClick = { scope.launch { database.loadPreview(entry, force = true) } }) { Text("إعادة المحاولة") }
                 }
                 else -> Column(
                     Modifier.fillMaxSize(),
@@ -177,7 +177,7 @@ private fun Loaded(entry: DatabaseEntry, result: RemoteImport) {
                     ) {
                         Icon(Icons.Rounded.CheckCircle, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Open in My Remotes")
+                        Text("فتح في أجهزتي")
                     }
                 } else {
                     Button(onClick = {
@@ -186,29 +186,29 @@ private fun Loaded(entry: DatabaseEntry, result: RemoteImport) {
                     }) {
                         Icon(Icons.Rounded.AddCircle, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Add to My Remotes")
+                        Text("إضافة إلى أجهزتي")
                     }
                 }
                 remote.powerButton?.let { power ->
                     FilledTonalButton(onClick = { actions.send(power) }) {
                         Icon(Icons.Rounded.PowerSettingsNew, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Test power")
+                        Text("اختبار زر التشغيل")
                     }
                 }
                 source?.let {
                     TextButton(onClick = { app.openUrl(it.webUrl(entry.path)) }) {
                         Icon(Icons.AutoMirrored.Rounded.OpenInNew, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("View on GitHub")
+                        Text("عرض على GitHub")
                     }
                 }
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Try the buttons", style = MaterialTheme.typography.titleMedium)
+                Text("جرّب الأزرار", style = MaterialTheme.typography.titleMedium)
                 Text(
-                    "Tap any button to send it with your blaster before adding the remote.",
+                    "اضغط على أي زر لإرسال إشارته باستخدام قطعة الأشعة قبل إضافة جهاز التحكم.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -217,7 +217,7 @@ private fun Loaded(entry: DatabaseEntry, result: RemoteImport) {
                 OutlinedTextField(
                     value = filter,
                     onValueChange = { filter = it },
-                    placeholder = { Text("Filter buttons") },
+                    placeholder = { Text("تصفية الأزرار") },
                     leadingIcon = { Icon(Icons.Rounded.Search, null) },
                     singleLine = true,
                     shape = RoundedCornerShape(28.dp),
