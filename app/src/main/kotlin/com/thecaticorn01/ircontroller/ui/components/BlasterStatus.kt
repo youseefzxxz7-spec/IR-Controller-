@@ -214,13 +214,13 @@ fun BlasterDetails(modifier: Modifier = Modifier, showLog: Boolean = true) {
             State.Searching -> Text(
                 "Plug your ELK Smart USB-C IR blaster into your phone or tablet’s USB-C port. If you use a hub or adapter, " +
                     "try connecting it directly. Your device must support USB host (OTG). If it still isn’t found, share the " +
-                    "diagnostic report below in a bug report.",
+                    "أرفق تقرير التشخيص أدناه عند الإبلاغ عن المشكلة.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             is State.NeedsPermission -> Text(
-                "Android needs your permission before the app can use the blaster. Tap Allow access, then choose OK. " +
-                    "Tick “Always open” to skip this step next time.",
+                "يحتاج Android إلى إذنك قبل استخدام قطعة الأشعة. اضغط السماح بالوصول ثم اختر موافق. " +
+                    "فعّل خيار الفتح دائماً لتجاوز هذه الخطوة لاحقاً.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
