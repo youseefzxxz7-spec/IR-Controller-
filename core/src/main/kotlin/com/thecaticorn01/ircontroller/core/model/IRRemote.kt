@@ -86,21 +86,21 @@ object InstantSerializer : KSerializer<Instant> {
 /** Broad device categories used for icons, filtering and learning templates. */
 @Serializable
 enum class DeviceCategory(val displayName: String) {
-    @SerialName("tv") TV("TV"),
-    @SerialName("projector") PROJECTOR("Projector"),
-    @SerialName("audio") AUDIO("Audio Receiver"),
-    @SerialName("soundbar") SOUNDBAR("Soundbar"),
-    @SerialName("speaker") SPEAKER("Speaker"),
-    @SerialName("streaming") STREAMING("Streaming Device"),
-    @SerialName("cableBox") CABLE_BOX("Cable / Satellite Box"),
-    @SerialName("mediaPlayer") MEDIA_PLAYER("Disc / Media Player"),
-    @SerialName("airConditioner") AIR_CONDITIONER("Air Conditioner"),
-    @SerialName("fan") FAN("Fan"),
-    @SerialName("heater") HEATER("Heater"),
-    @SerialName("lighting") LIGHTING("Lighting"),
-    @SerialName("camera") CAMERA("Camera"),
-    @SerialName("toy") TOY("Toy"),
-    @SerialName("other") OTHER("Other");
+    @SerialName("tv") TV("تلفزيون"),
+    @SerialName("projector") PROJECTOR("جهاز عرض"),
+    @SerialName("audio") AUDIO("مستقبل صوتي"),
+    @SerialName("soundbar") SOUNDBAR("مكبر صوت شريطي"),
+    @SerialName("speaker") SPEAKER("مكبر صوت"),
+    @SerialName("streaming") STREAMING("جهاز بث"),
+    @SerialName("cableBox") CABLE_BOX("رسيفر كابل / أقمار صناعية"),
+    @SerialName("mediaPlayer") MEDIA_PLAYER("مشغل وسائط"),
+    @SerialName("airConditioner") AIR_CONDITIONER("مكيف هواء"),
+    @SerialName("fan") FAN("مروحة"),
+    @SerialName("heater") HEATER("مدفأة"),
+    @SerialName("lighting") LIGHTING("إضاءة"),
+    @SerialName("camera") CAMERA("كاميرا"),
+    @SerialName("toy") TOY("لعبة"),
+    @SerialName("other") OTHER("أخرى");
 
     companion object {
         /**
