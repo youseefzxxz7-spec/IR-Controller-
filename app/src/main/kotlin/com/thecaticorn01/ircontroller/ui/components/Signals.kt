@@ -148,7 +148,7 @@ fun SignalSummary(signal: IRSignal, modifier: Modifier = Modifier) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.WarningAmber, null, tint = MaterialTheme.colorScheme.error)
                 Spacer(Modifier.width(8.dp))
-                Text("This protocol can’t be transmitted yet.", color = MaterialTheme.colorScheme.error)
+                Text("لا يمكن إرسال هذا البروتوكول حالياً.", color = MaterialTheme.colorScheme.error)
             }
         }
     }
@@ -258,7 +258,7 @@ fun SignalCapture(
                     Button(onClick = ::start, enabled = isReady) {
                         Icon(Icons.Rounded.Hearing, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Start listening")
+                        Text("بدء الاستماع")
                     }
                     if (!isReady) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -287,7 +287,7 @@ fun SignalCapture(
                         Text("Press “$buttonName” on your remote", style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
                         LinearWavyProgressIndicator(modifier = Modifier.fillMaxWidth(0.6f))
                         Text("Listening… ${remaining}s", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        OutlinedButton(onClick = ::stop) { Text("Cancel") }
+                        OutlinedButton(onClick = ::stop) { Text("إلغاء") }
                     }
                 }
                 is CapturePhase.Captured -> {
@@ -296,7 +296,7 @@ fun SignalCapture(
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.CheckCircle, null, tint = tint)
                             Spacer(Modifier.width(8.dp))
-                            Text("Captured", style = MaterialTheme.typography.titleMedium, color = tint, modifier = Modifier.weight(1f))
+                            Text("تم الالتقاط", style = MaterialTheme.typography.titleMedium, color = tint, modifier = Modifier.weight(1f))
                             if (decoded != null) {
                                 AssistChip(
                                     onClick = {},
@@ -331,13 +331,13 @@ fun SignalCapture(
                             FilledTonalButton(onClick = { current?.let { actions.send(IRButton(name = buttonName, signal = it)) } }) {
                                 Icon(Icons.Rounded.SettingsRemote, null)
                                 Spacer(Modifier.width(8.dp))
-                                Text("Test")
+                                Text("اختبار")
                             }
                             Spacer(Modifier.weight(1f))
                             TextButton(onClick = ::start, enabled = isReady) {
                                 Icon(Icons.Rounded.Refresh, null)
                                 Spacer(Modifier.width(8.dp))
-                                Text("Learn again")
+                                Text("إعادة التعلّم")
                             }
                         }
                     }
@@ -352,7 +352,7 @@ fun SignalCapture(
                     Button(onClick = ::start, enabled = isReady) {
                         Icon(Icons.Rounded.Refresh, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Try again")
+                        Text("إعادة المحاولة")
                     }
                 }
             }
@@ -383,7 +383,7 @@ fun ManualCodeEditor(
             val address = parseNumber(addressText)
             val command = parseNumber(commandText)
             if (address == null || command == null) {
-                null to "Enter the address and command as decimal or hex (0x…) numbers."
+                null to "أدخل العنوان والأمر كأرقام عشرية أو سداسية عشرية (0x…)."
             } else {
                 val subdevice = if (subdeviceText.isBlank()) null else parseNumber(subdeviceText)
                 IRSignal.Parsed(ParsedSignal(protocolName, address, command, subdevice)) to null
@@ -405,11 +405,11 @@ fun ManualCodeEditor(
             SegmentedButton(
                 selected = !pasteMode, onClick = { pasteMode = false },
                 shape = SegmentedButtonDefaults.itemShape(0, 2),
-            ) { Text("Protocol") }
+            ) { Text("البروتوكول") }
             SegmentedButton(
                 selected = pasteMode, onClick = { pasteMode = true },
                 shape = SegmentedButtonDefaults.itemShape(1, 2),
-            ) { Text("Paste code") }
+            ) { Text("لصق الكود") }
         }
         if (!pasteMode) {
             var expanded by remember { mutableStateOf(false) }
@@ -418,7 +418,7 @@ fun ManualCodeEditor(
                     value = protocolName,
                     onValueChange = {},
                     readOnly = true,
-                    label = { Text("Protocol") },
+                    label = { Text("البروتوكول") },
                     supportingText = {
                         IRProtocolRegistry.info(protocolName)?.let { Text("${it.summary} · ${it.frequency / 1000} kHz") }
                     },
@@ -436,18 +436,18 @@ fun ManualCodeEditor(
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
-                    value = addressText, onValueChange = { addressText = it }, label = { Text("Address") },
+                    value = addressText, onValueChange = { addressText = it }, label = { Text("العنوان") },
                     singleLine = true, modifier = Modifier.weight(1f),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                 )
                 OutlinedTextField(
-                    value = commandText, onValueChange = { commandText = it }, label = { Text("Command") },
+                    value = commandText, onValueChange = { commandText = it }, label = { Text("الأمر") },
                     singleLine = true, modifier = Modifier.weight(1f),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
                 )
             }
             OutlinedTextField(
-                value = subdeviceText, onValueChange = { subdeviceText = it }, label = { Text("Sub-device (optional)") },
+                value = subdeviceText, onValueChange = { subdeviceText = it }, label = { Text("الجهاز الفرعي (اختياري)") },
                 singleLine = true, modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Ascii),
             )
@@ -455,7 +455,7 @@ fun ManualCodeEditor(
             OutlinedTextField(
                 value = pastedText,
                 onValueChange = { pastedText = it },
-                label = { Text("Code") },
+                label = { Text("الكود") },
                 placeholder = { Text("0000 006D 0022 0002 0157 00AC …") },
                 supportingText = { Text("Pronto hex, Global Caché sendir, or mark/space timings in microseconds.") },
                 textStyle = MaterialTheme.typography.bodyMedium.copy(fontFamily = FontFamily.Monospace),
