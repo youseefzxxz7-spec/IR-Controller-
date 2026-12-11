@@ -93,24 +93,24 @@ private fun statusIcon(state: State, activity: Activity): ImageVector = when (st
 }
 
 fun statusTitle(state: State): String = when (state) {
-    State.Searching -> "No IR blaster"
-    is State.NeedsPermission -> "Allow USB access"
-    is State.Connecting -> "Connecting…"
+    State.Searching -> "لا توجد قطعة أشعة تحت الحمراء"
+    is State.NeedsPermission -> "السماح بالوصول إلى USB"
+    is State.Connecting -> "جارٍ الاتصال…"
     is State.Ready -> state.info.model.name.removePrefix("ELK Smart ")
-    is State.Failed -> "Blaster error"
+    is State.Failed -> "خطأ في قطعة الأشعة"
 }
 
 fun statusSubtitle(state: State, activity: Activity, lastSent: String?): String {
     when (activity) {
         is Activity.Sending -> return "Sending ${activity.name}…"
-        Activity.Learning -> return "Listening for a remote…"
+        Activity.Learning -> return "جارٍ الاستماع لإشارة الريموت…"
         Activity.Idle -> {}
     }
     return when (state) {
-        State.Searching -> "Plug in an ELK Smart USB-C blaster"
+        State.Searching -> "وصّل قطعة ELK Smart بمنفذ USB-C"
         is State.NeedsPermission -> "Tap to let the app use ${state.deviceName}"
         is State.Connecting -> state.name
-        is State.Ready -> lastSent?.let { "Last sent: $it" } ?: "Ready"
+        is State.Ready -> lastSent?.let { "Last sent: $it" } ?: "جاهز"
         is State.Failed -> state.message
     }
 }
@@ -200,15 +200,15 @@ fun BlasterDetails(modifier: Modifier = Modifier, showLog: Boolean = true) {
         when (val s = state) {
             is State.Ready -> SelectionContainer {
                 Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                    DetailRow("Model", s.info.model.name)
-                    DetailRow("USB ID", "%04X:%04X".format(ElkSmartModel.VENDOR_ID, s.info.model.productId))
-                    s.info.serialNumber?.let { DetailRow("Serial", it) }
+                    DetailRow("الطراز", s.info.model.name)
+                    DetailRow("معرّف USB", "%04X:%04X".format(ElkSmartModel.VENDOR_ID, s.info.model.productId))
+                    s.info.serialNumber?.let { DetailRow("الرقم التسلسلي", it) }
                     DetailRow(
-                        "Protocol",
-                        if (s.info.encoding == ElkSmartPayloadEncoding.HUFFMAN) "Huffman-coded (newer firmware)" else "Plain",
+                        "البروتوكول",
+                        if (s.info.encoding == ElkSmartPayloadEncoding.HUFFMAN) "ترميز Huffman (برنامج ثابت أحدث)" else "عادي",
                     )
-                    DetailRow("Identity", s.info.identity.hexString)
-                    DetailRow("Transport", s.info.endpoints)
+                    DetailRow("المعرّف", s.info.identity.hexString)
+                    DetailRow("وسيلة النقل", s.info.endpoints)
                 }
             }
             State.Searching -> Text(
@@ -226,7 +226,7 @@ fun BlasterDetails(modifier: Modifier = Modifier, showLog: Boolean = true) {
             )
             is State.Connecting -> {}
             is State.Failed -> Text(
-                "Unplug the blaster, wait a few seconds, plug it back in, then tap Reconnect. Some dongles are picky about cables and hubs.",
+                "افصل قطعة الأشعة وانتظر بضع ثوانٍ ثم أعد توصيلها واضغط إعادة الاتصال. بعض القطع لا تعمل جيداً مع بعض الكابلات والموزّعات.",
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -234,17 +234,17 @@ fun BlasterDetails(modifier: Modifier = Modifier, showLog: Boolean = true) {
 
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             if (state is State.NeedsPermission) {
-                AssistChip(onClick = { blaster.requestPermission() }, label = { Text("Allow access") }, leadingIcon = { Icon(Icons.Rounded.Key, null) })
+                AssistChip(onClick = { blaster.requestPermission() }, label = { Text("السماح بالوصول") }, leadingIcon = { Icon(Icons.Rounded.Key, null) })
             }
-            AssistChip(onClick = { blaster.reconnect() }, label = { Text("Reconnect") }, leadingIcon = { Icon(Icons.Rounded.Refresh, null) })
+            AssistChip(onClick = { blaster.reconnect() }, label = { Text("إعادة الاتصال") }, leadingIcon = { Icon(Icons.Rounded.Refresh, null) })
             AssistChip(
                 onClick = {
                     scope.launch {
-                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("Diagnostic report", blaster.diagnosticReport())))
+                        clipboard.setClipEntry(ClipEntry(ClipData.newPlainText("تقرير التشخيص", blaster.diagnosticReport())))
                         copied = true
                     }
                 },
-                label = { Text(if (copied) "Copied" else "Copy diagnostic report") },
+                label = { Text(if (copied) "تم النسخ" else "نسخ تقرير التشخيص") },
                 leadingIcon = { Icon(Icons.Rounded.MedicalServices, null) },
             )
             AssistChip(
@@ -253,16 +253,16 @@ fun BlasterDetails(modifier: Modifier = Modifier, showLog: Boolean = true) {
                         .setType("text/plain")
                         .putExtra(Intent.EXTRA_SUBJECT, "IR Controller diagnostic report")
                         .putExtra(Intent.EXTRA_TEXT, blaster.diagnosticReport())
-                    context.startActivity(Intent.createChooser(send, "Share diagnostic report"))
+                    context.startActivity(Intent.createChooser(send, "مشاركة تقرير التشخيص"))
                 },
-                label = { Text("Share report") },
+                label = { Text("مشاركة التقرير") },
                 leadingIcon = { Icon(Icons.Rounded.Share, null) },
             )
         }
 
         if (showLog && log.isNotEmpty()) {
             HorizontalDivider()
-            Text("Activity", style = MaterialTheme.typography.titleSmall)
+            Text("النشاط", style = MaterialTheme.typography.titleSmall)
             val format = remember { DateFormat.getTimeInstance(DateFormat.SHORT) }
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 for (entry in log.take(30)) {
@@ -294,6 +294,6 @@ private fun DetailRow(label: String, value: String) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.width(96.dp),
         )
-        Text(value, style = MaterialTheme.typography.bodyMedium, fontFamily = if (label == "Identity") FontFamily.Monospace else null)
+        Text(value, style = MaterialTheme.typography.bodyMedium, fontFamily = if (label == "المعرّف") FontFamily.Monospace else null)
     }
 }
