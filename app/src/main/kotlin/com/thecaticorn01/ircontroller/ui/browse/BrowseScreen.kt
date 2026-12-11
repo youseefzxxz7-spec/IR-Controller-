@@ -110,8 +110,8 @@ fun BrowseScreen() {
                 } else {
                     EmptyState(
                         Icons.Rounded.SettingsRemote,
-                        "Select a remote",
-                        "Pick a result to preview its buttons. You can try them with your blaster before adding the remote.",
+                        "اختر جهاز تحكم",
+                        "اختر نتيجة لمعاينة أزرارها. يمكنك تجربتها باستخدام قطعة الأشعة قبل إضافة جهاز التحكم.",
                     )
                 }
             }
@@ -141,16 +141,16 @@ private fun BrowseList(selectedId: String?) {
             TopAppBar(
                 title = {
                     Column {
-                        Text("Browse databases")
+                        Text("تصفّح قواعد البيانات")
                         Text(subtitle(search, entries.size, isLoading), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },
                 actions = {
                     IconButton(onClick = { app.navController.navigate(PowerScanRoute) }, enabled = search.results.isNotEmpty()) {
-                        Icon(Icons.Rounded.PowerSettingsNew, "Power scan")
+                        Icon(Icons.Rounded.PowerSettingsNew, "البحث عن التشغيل")
                     }
                     IconButton(onClick = { scope.launch { database.refreshAll() } }, enabled = !isLoading) {
-                        Icon(Icons.Rounded.Refresh, "Refresh databases")
+                        Icon(Icons.Rounded.Refresh, "تحديث قواعد البيانات")
                     }
                     BlasterStatusButton()
                 },
@@ -161,11 +161,11 @@ private fun BrowseList(selectedId: String?) {
             OutlinedTextField(
                 value = query.text,
                 onValueChange = { text -> database.query.update { it.copy(text = text) } },
-                placeholder = { Text("Brand, model or device") },
+                placeholder = { Text("العلامة التجارية أو الطراز أو الجهاز") },
                 leadingIcon = { Icon(Icons.Rounded.Search, null) },
                 trailingIcon = {
                     if (query.text.isNotEmpty()) {
-                        IconButton(onClick = { database.query.update { it.copy(text = "") } }) { Icon(Icons.Rounded.Clear, "Clear search") }
+                        IconButton(onClick = { database.query.update { it.copy(text = "") } }) { Icon(Icons.Rounded.Clear, "مسح البحث") }
                     }
                 },
                 singleLine = true,
@@ -184,8 +184,8 @@ private fun BrowseList(selectedId: String?) {
                 entries.isEmpty() -> SourcesStatus()
                 search.results.isEmpty() && !search.isSearching -> EmptyState(
                     Icons.Rounded.SearchOff,
-                    "No results",
-                    if (query.text.isBlank()) "No remotes match these filters." else "No remotes match “${query.text}”. Try fewer words or clear a filter.",
+                    "لا توجد نتائج",
+                    if (query.text.isBlank()) "لا توجد أجهزة تحكم تطابق عوامل التصفية." else "No remotes match “${query.text}”. Try fewer words or clear a filter.",
                 )
                 else -> LazyColumn(
                     state = listState,
@@ -209,7 +209,7 @@ private fun BrowseList(selectedId: String?) {
 }
 
 private fun subtitle(search: DatabaseRepository.SearchState, total: Int, isLoading: Boolean): String {
-    if (isLoading && total == 0) return "Downloading indexes…"
+    if (isLoading && total == 0) return "جارٍ تنزيل الفهارس…"
     val count = search.results.size
     val suffix = if (count >= DatabaseRepository.RESULT_LIMIT) "+" else ""
     return "${numberFormat.format(count)}$suffix of ${numberFormat.format(total)} remotes"
@@ -231,13 +231,13 @@ private fun FilterBar(query: DatabaseQuery, search: DatabaseRepository.SearchSta
                 FilterChip(
                     selected = query.category != null,
                     onClick = { categoryMenu = true },
-                    label = { Text(query.category?.displayName ?: "Device type") },
+                    label = { Text(query.category?.displayName ?: "نوع الجهاز") },
                     leadingIcon = { Icon(query.category?.icon ?: Icons.Rounded.GridView, null, Modifier.size(FilterChipDefaults.IconSize)) },
                     trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
                 )
                 DropdownMenu(expanded = categoryMenu, onDismissRequest = { categoryMenu = false }) {
                     DropdownMenuItem(
-                        text = { Text("All device types") },
+                        text = { Text("كل أنواع الأجهزة") },
                         leadingIcon = { Icon(Icons.Rounded.GridView, null) },
                         trailingIcon = { if (query.category == null) Icon(Icons.Rounded.Check, null) },
                         onClick = { categoryMenu = false; database.query.update { it.copy(category = null) } },
@@ -258,7 +258,7 @@ private fun FilterBar(query: DatabaseQuery, search: DatabaseRepository.SearchSta
             FilterChip(
                 selected = query.brand != null,
                 onClick = { brandSheet = true },
-                label = { Text(query.brand ?: "Brand") },
+                label = { Text(query.brand ?: "العلامة التجارية") },
                 leadingIcon = { Icon(Icons.Rounded.Sell, null, Modifier.size(FilterChipDefaults.IconSize)) },
                 trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
             )
@@ -270,13 +270,13 @@ private fun FilterBar(query: DatabaseQuery, search: DatabaseRepository.SearchSta
                     FilterChip(
                         selected = selectedSource != null,
                         onClick = { sourceMenu = true },
-                        label = { Text(sources.firstOrNull { it.first == selectedSource }?.second ?: "Source") },
+                        label = { Text(sources.firstOrNull { it.first == selectedSource }?.second ?: "المصدر") },
                         leadingIcon = { Icon(Icons.Rounded.Dns, null, Modifier.size(FilterChipDefaults.IconSize)) },
                         trailingIcon = { Icon(Icons.Rounded.ArrowDropDown, null) },
                     )
                     DropdownMenu(expanded = sourceMenu, onDismissRequest = { sourceMenu = false }) {
                         DropdownMenuItem(
-                            text = { Text("All sources") },
+                            text = { Text("كل المصادر") },
                             trailingIcon = { if (selectedSource == null) Icon(Icons.Rounded.Check, null) },
                             onClick = { sourceMenu = false; database.query.update { it.copy(sourceIds = emptySet()) } },
                         )
@@ -295,7 +295,7 @@ private fun FilterBar(query: DatabaseQuery, search: DatabaseRepository.SearchSta
             FilterChip(
                 selected = query.curatedOnly,
                 onClick = { database.query.update { it.copy(curatedOnly = !it.curatedOnly) } },
-                label = { Text("Curated only") },
+                label = { Text("المختارة فقط") },
                 leadingIcon = { Icon(Icons.Rounded.Verified, null, Modifier.size(FilterChipDefaults.IconSize)) },
             )
         }
@@ -304,7 +304,7 @@ private fun FilterBar(query: DatabaseQuery, search: DatabaseRepository.SearchSta
                 InputChip(
                     selected = false,
                     onClick = { database.query.value = DatabaseQuery() },
-                    label = { Text("Clear") },
+                    label = { Text("مسح") },
                     leadingIcon = { Icon(Icons.Rounded.Clear, null, Modifier.size(FilterChipDefaults.IconSize)) },
                 )
             }
@@ -333,7 +333,7 @@ private fun BrandPicker(selection: String?, facets: List<FacetCount<String>>, on
     }
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = rememberBottomSheetState(SheetValue.Hidden, enabledValues = setOf(SheetValue.Hidden, SheetValue.Expanded))) {
         Column(Modifier.fillMaxHeight(0.9f)) {
-            Text("Brand", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp))
+            Text("العلامة التجارية", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp))
             OutlinedTextField(
                 value = search,
                 onValueChange = { search = it },
@@ -349,7 +349,7 @@ private fun BrandPicker(selection: String?, facets: List<FacetCount<String>>, on
                         onClick = { onPick(null) },
                         trailingContent = { if (selection == null) Icon(Icons.Rounded.Check, null) },
                         colors = ListItemDefaults.colors(containerColor = androidx.compose.ui.graphics.Color.Transparent),
-                    ) { Text("All brands") }
+                    ) { Text("كل العلامات التجارية") }
                 }
                 items(filtered, key = { it.value }) { facet ->
                     val isSelected = selection?.searchKey == facet.value.searchKey
