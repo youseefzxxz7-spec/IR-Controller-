@@ -126,7 +126,7 @@ fun PowerScanScreen(onDone: () -> Unit) {
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Power scan") },
+                title = { Text("البحث عن التشغيل") },
                 navigationIcon = { IconButton(onClick = onDone) { Icon(Icons.Rounded.Close, "Close") } },
             )
         },
