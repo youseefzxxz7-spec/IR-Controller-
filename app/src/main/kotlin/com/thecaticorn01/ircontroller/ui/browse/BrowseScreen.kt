@@ -395,7 +395,7 @@ private fun ResultRow(entry: DatabaseEntry, sourceName: String, selected: Boolea
             }
         },
         trailingContent = if (entry.isCurated) {
-            { Icon(Icons.Rounded.Verified, "Curated", tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(18.dp)) }
+            { Icon(Icons.Rounded.Verified, "مختار", tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(18.dp)) }
         } else {
             null
         },
@@ -433,14 +433,14 @@ private fun SourcesStatus() {
             }
         }
         if (sources.none { it.isEnabled }) {
-            Text("All databases are turned off. Turn one on in Settings → Databases.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("جميع قواعد البيانات متوقفة. فعّل واحدة منها من الإعدادات ← قواعد البيانات.", color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (failed) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Rounded.CloudOff, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
                 Spacer(Modifier.width(12.dp))
                 Text(
-                    "Some databases couldn’t be downloaded. Check your internet connection, then try again.",
+                    "تعذّر تنزيل بعض قواعد البيانات. تحقق من اتصال الإنترنت ثم حاول مجدداً.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
@@ -449,7 +449,7 @@ private fun SourcesStatus() {
             Button(onClick = { scope.launch { database.refreshAll() } }) {
                 Icon(Icons.Rounded.Refresh, null)
                 Spacer(Modifier.width(8.dp))
-                Text("Try again")
+                Text("إعادة المحاولة")
             }
         }
     }
