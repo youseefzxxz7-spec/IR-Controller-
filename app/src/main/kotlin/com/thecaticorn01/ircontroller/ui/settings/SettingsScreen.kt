@@ -198,7 +198,7 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                                     selected = settings.themeMode == mode,
                                     onClick = { repo.setThemeMode(mode) },
                                     shape = SegmentedButtonDefaults.itemShape(index, ThemeMode.entries.size),
-                                ) { Text(mode.displayName.removeSuffix(" default")) }
+                                ) { Text(mode.displayName.removeSuffix(" افتراضي")) }
                             }
                         }
                     }
@@ -269,7 +269,7 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                             )
                             Card(
                                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHighest),
-                                modifier = Modifier.padding(vertical = 8.dp).clickable { app.copyText("Automation command", example, "Copied example command") },
+                                modifier = Modifier.padding(vertical = 8.dp).clickable { app.copyText("أمر الأتمتة", example, "تم نسخ الأمر التجريبي") },
                             ) {
                                 Text(example, fontFamily = FontFamily.Monospace, style = MaterialTheme.typography.bodySmall, modifier = Modifier.padding(12.dp))
                             }
@@ -296,7 +296,7 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                         Icons.Rounded.Info,
                         "IR Controller ${BuildConfig.VERSION_NAME}",
                         "Remote data is downloaded at runtime from Flipper-IRDB and IRDB; see those projects for their licences. " +
-                            "ElkSmart protocol documentation: elksmart-comm by Přemysl Eric Janouch.",
+                            "توثيق بروتوكول ElkSmart: مشروع elksmart-comm بواسطة Přemysl Eric Janouch.",
                     )
                 }
                 item {
