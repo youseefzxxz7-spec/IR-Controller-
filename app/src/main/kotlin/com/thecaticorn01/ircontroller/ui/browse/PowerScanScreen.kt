@@ -87,20 +87,20 @@ fun PowerScanScreen(onDone: () -> Unit) {
         round++
     }
 
-    // Each step (or "send again") downloads the remote and sends its power code.
+    // Each step (or "إرسال مرة أخرى") downloads the remote and sends its power code.
     LaunchedEffect(index, round) {
         val entry = candidates.getOrNull(index) ?: return@LaunchedEffect
         current = null
         finished = false
-        status = "Downloading…"
+        status = "جارٍ التنزيل…"
         val result = database.loadPreview(entry)
         if (result == null) {
-            status = "Couldn’t download this remote."
+            status = "تعذّر تنزيل جهاز التحكم هذا."
         } else {
             current = result
             val power = result.remote.powerButton
             if (power == null) {
-                status = "This remote has no power button."
+                status = "لا يحتوي جهاز التحكم هذا على زر تشغيل."
             } else {
                 status = "Sending “${power.displayName}”…"
                 status = try {
@@ -127,15 +127,15 @@ fun PowerScanScreen(onDone: () -> Unit) {
         topBar = {
             TopAppBar(
                 title = { Text("البحث عن التشغيل") },
-                navigationIcon = { IconButton(onClick = onDone) { Icon(Icons.Rounded.Close, "Close") } },
+                navigationIcon = { IconButton(onClick = onDone) { Icon(Icons.Rounded.Close, "إغلاق") } },
             )
         },
     ) { padding ->
         if (candidates.isEmpty()) {
             EmptyState(
                 Icons.Rounded.SearchOff,
-                "No remotes to scan",
-                "Search or filter the database first, for example by brand and device type.",
+                "لا توجد أجهزة تحكم للفحص",
+                "ابحث في قاعدة البيانات أو صفِّ النتائج أولاً، مثلاً حسب العلامة التجارية ونوع الجهاز.",
                 Modifier.padding(padding),
             )
             return@Scaffold
@@ -148,7 +148,7 @@ fun PowerScanScreen(onDone: () -> Unit) {
             ) {
                 Icon(Icons.Rounded.PowerSettingsNew, null, tint = RemoteColors.power, modifier = Modifier.size(48.dp))
                 Text(
-                    "Point the blaster at your device. The app sends the power code from each matching remote — stop when your device turns on or off.",
+                    "وجّه قطعة الأشعة نحو جهازك. سيرسل التطبيق كود التشغيل لكل جهاز تحكم مطابق. أوقف الفحص عندما يعمل جهازك أو ينطفئ.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center,
@@ -181,21 +181,21 @@ fun PowerScanScreen(onDone: () -> Unit) {
                         onClick = { step(-1) },
                         enabled = index > 0,
                         modifier = Modifier.size(56.dp),
-                    ) { Icon(Icons.Rounded.SkipPrevious, "Previous remote") }
+                    ) { Icon(Icons.Rounded.SkipPrevious, "جهاز التحكم السابق") }
                     FilledIconButton(
                         onClick = { round++ },
                         modifier = Modifier.size(80.dp),
                         colors = IconButtonDefaults.filledIconButtonColors(containerColor = RemoteColors.power),
-                    ) { Icon(Icons.Rounded.PowerSettingsNew, "Send again", Modifier.size(36.dp)) }
+                    ) { Icon(Icons.Rounded.PowerSettingsNew, "إعادة الإرسال", Modifier.size(36.dp)) }
                     FilledTonalIconButton(
                         onClick = { step(1) },
                         enabled = index < candidates.size - 1,
                         modifier = Modifier.size(56.dp),
-                    ) { Icon(Icons.Rounded.SkipNext, "Next remote") }
+                    ) { Icon(Icons.Rounded.SkipNext, "جهاز التحكم التالي") }
                 }
                 Column(Modifier.fillMaxWidth()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Advance automatically", modifier = Modifier.weight(1f))
+                        Text("الانتقال تلقائياً", modifier = Modifier.weight(1f))
                         Switch(checked = autoAdvance, onCheckedChange = { autoAdvance = it })
                     }
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -234,7 +234,7 @@ fun PowerScanScreen(onDone: () -> Unit) {
                 ) {
                     Icon(Icons.Rounded.Check, null)
                     Spacer(Modifier.width(8.dp))
-                    Text("It worked — add this remote")
+                    Text("نجحت الإشارة، أضف جهاز التحكم هذا")
                 }
             }
         }
