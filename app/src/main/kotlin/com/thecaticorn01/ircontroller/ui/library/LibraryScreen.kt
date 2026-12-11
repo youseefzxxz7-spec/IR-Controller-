@@ -132,12 +132,12 @@ private fun RemoteList(remotes: List<IRRemote>, selectedId: String?, onOpen: (IR
                                 onClick = { menuOpen = false; app.remoteInfo = RemoteInfoTarget.New },
                             )
                             DropdownMenuItem(
-                                text = { Text("Import files") },
+                                text = { Text("استيراد ملفات") },
                                 leadingIcon = { Icon(Icons.Rounded.FileOpen, null) },
                                 onClick = { menuOpen = false; app.importFiles() },
                             )
                             DropdownMenuItem(
-                                text = { Text("Back up library") },
+                                text = { Text("نسخ احتياطي للمكتبة") },
                                 leadingIcon = { Icon(Icons.Rounded.Backup, null) },
                                 enabled = remotes.isNotEmpty(),
                                 onClick = { menuOpen = false; app.exportLibrary() },
@@ -272,7 +272,7 @@ fun RemoteMenuItems(
         onClick = { onDismiss(); app.exportRemote(remote) },
     )
     DropdownMenuItem(
-        text = { Text("Share") },
+        text = { Text("مشاركة") },
         leadingIcon = { Icon(Icons.Rounded.Share, null) },
         onClick = { onDismiss(); app.shareRemote(remote) },
     )
@@ -322,7 +322,7 @@ fun DeleteRemoteDialog(remote: IRRemote, onDismiss: () -> Unit, onDeleted: () ->
                 onDeleted()
             }) { Text("Delete", color = MaterialTheme.colorScheme.error) }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("إلغاء") } },
     )
 }
 
@@ -411,7 +411,7 @@ fun AddRemoteSheet(onDismiss: () -> Unit) {
             SheetOption(Icons.AutoMirrored.Rounded.NoteAdd, "Create an empty remote", "Add buttons later by learning or entering codes") {
                 onDismiss(); app.remoteInfo = RemoteInfoTarget.New
             }
-            SheetOption(Icons.Rounded.FileOpen, "Import files", "Flipper .ir, IRDB .csv or a library backup (.json)") {
+            SheetOption(Icons.Rounded.FileOpen, "استيراد ملفات", "ملفات Flipper بصيغة ‎.ir أو IRDB بصيغة ‎.csv أو نسخة احتياطية للمكتبة ‎(.json)") {
                 onDismiss(); app.importFiles()
             }
         }
