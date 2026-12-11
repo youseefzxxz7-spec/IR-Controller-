@@ -91,14 +91,14 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
 
     Scaffold(
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
-        topBar = { LargeFlexibleTopAppBar(title = { Text("Settings") }, scrollBehavior = scrollBehavior) },
+        topBar = { LargeFlexibleTopAppBar(title = { Text("الإعدادات") }, scrollBehavior = scrollBehavior) },
     ) { padding ->
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
             LazyColumn(
                 contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp),
                 modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth(),
             ) {
-                item { SectionHeader("IR blaster") }
+                item { SectionHeader("قطعة الأشعة تحت الحمراء") }
                 item {
                     Card(
                         shape = RoundedCornerShape(24.dp),
@@ -109,11 +109,11 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                     }
                 }
 
-                item { SectionHeader("Learning") }
+                item { SectionHeader("التعلّم") }
                 item {
                     SliderSetting(
                         icon = Icons.Rounded.Timer,
-                        title = "Listen for up to",
+                        title = "مدة الاستماع حتى",
                         valueText = { "${it.toInt()} seconds" },
                         value = settings.learnTimeoutSeconds.toFloat(),
                         range = 5f..60f,
@@ -126,7 +126,7 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                     Box {
                         SettingItem(
                             icon = Icons.Rounded.Waves,
-                            title = "Carrier frequency for learned codes",
+                            title = "تردد الإشارة للأكواد المتعلّمة",
                             subtitle = frequencies.firstOrNull { it.first == settings.learnFrequency }?.second ?: "${settings.learnFrequency / 1000} kHz",
                             onClick = { open = true },
                         )
@@ -140,21 +140,21 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                 item {
                     SwitchSetting(
                         icon = Icons.Rounded.Tune,
-                        title = "Convert recognised codes",
-                        subtitle = "Store learned NEC, Samsung, Sony and RC5 codes as clean protocol codes instead of raw recordings.",
+                        title = "تحويل الأكواد المعروفة",
+                        subtitle = "حفظ أكواد NEC وSamsung وSony وRC5 بصيغتها البروتوكولية بدلاً من التسجيلات الخام.",
                         checked = settings.preferDecoded,
                         onChange = repo::setPreferDecoded,
                     )
                 }
                 item {
-                    Footer("The blaster’s receiver records timing but not the carrier frequency. 38 kHz works for the vast majority of devices.")
+                    Footer("مستقبِل القطعة يسجّل التوقيتات ولا يسجّل تردد الحامل. تردد 38 كيلوهرتز مناسب لمعظم الأجهزة.")
                 }
 
-                item { SectionHeader("Sending") }
+                item { SectionHeader("الإرسال") }
                 item {
                     SliderSetting(
                         icon = Icons.Rounded.Repeat,
-                        title = "Extra repeats per press",
+                        title = "مرات التكرار الإضافية لكل ضغطة",
                         valueText = { "${it.toInt()}" },
                         value = settings.extraRepeats.toFloat(),
                         range = 0f..10f,
@@ -162,15 +162,15 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                         onChange = { repo.setExtraRepeats(it.toInt()) },
                     )
                 }
-                item { Footer("Some devices need a code repeated before they respond. Increase this if buttons work only intermittently.") }
+                item { Footer("بعض الأجهزة تحتاج إلى تكرار الإشارة قبل الاستجابة. زد القيمة إذا كانت الأزرار لا تعمل باستمرار.") }
                 item {
-                    SwitchSetting(Icons.Rounded.Vibration, "Haptic feedback", "Vibrate briefly when you press a button.", settings.haptics, repo::setHaptics)
+                    SwitchSetting(Icons.Rounded.Vibration, "الاهتزاز عند اللمس", "اهتزاز قصير عند الضغط على زر.", settings.haptics, repo::setHaptics)
                 }
                 item {
                     SwitchSetting(
                         Icons.AutoMirrored.Rounded.VolumeUp,
-                        "Volume keys control the remote",
-                        "While a remote is open, your phone’s volume keys press its volume buttons.",
+                        "أزرار الصوت تتحكم بالريموت",
+                        "أثناء فتح جهاز التحكم، تعمل أزرار صوت الهاتف كأزرار الصوت في الريموت.",
                         settings.volumeKeys,
                         repo::setVolumeKeys,
                     )
@@ -178,19 +178,19 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                 item {
                     SwitchSetting(
                         Icons.Rounded.Keyboard,
-                        "Control remotes with a keyboard",
-                        "Arrow keys move, Enter selects, Space plays/pauses, + and − change volume, M mutes, P toggles power, [ and ] change channel and digits enter numbers.",
+                        "التحكم بلوحة المفاتيح",
+                        "الأسهم للتنقل، وEnter للاختيار، والمسافة للتشغيل أو الإيقاف المؤقت، و+ و− للصوت، وM لكتم الصوت، وP للتشغيل، و[ و] لتغيير القناة، والأرقام لإدخالها.",
                         settings.keyboardShortcuts,
                         repo::setKeyboardShortcuts,
                     )
                 }
 
-                item { SectionHeader("Appearance") }
+                item { SectionHeader("المظهر") }
                 item {
                     Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Rounded.Contrast, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text("Theme", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp))
+                            Text("السمة", style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(start = 16.dp))
                         }
                         SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(top = 8.dp)) {
                             ThemeMode.entries.forEachIndexed { index, mode ->
@@ -207,38 +207,38 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                     item {
                         SwitchSetting(
                             Icons.Rounded.Palette,
-                            "Dynamic colour",
-                            "Use colours from your wallpaper.",
+                            "الألوان الديناميكية",
+                            "استخدم ألوان خلفية هاتفك.",
                             settings.dynamicColor,
                             repo::setDynamicColor,
                         )
                     }
                 }
 
-                item { SectionHeader("Databases") }
+                item { SectionHeader("قواعد البيانات") }
                 item {
                     SettingItem(
                         icon = Icons.Rounded.Dns,
-                        title = "Remote databases",
+                        title = "قواعد بيانات أجهزة التحكم",
                         subtitle = "${sources.count { it.isEnabled }} of ${sources.size} sources on · ${NumberFormat.getIntegerInstance().format(entries.size)} remotes indexed",
                         onClick = onOpenDatabases,
                         trailing = { Icon(Icons.AutoMirrored.Rounded.KeyboardArrowRight, null) },
                     )
                 }
 
-                item { SectionHeader("Home screen & automation") }
+                item { SectionHeader("الشاشة الرئيسية والأتمتة") }
                 item {
                     var open by remember { mutableStateOf(false) }
                     val widgetRemote = remotes.firstOrNull { it.id == settings.widgetRemoteId }
                     Box {
                         SettingItem(
                             icon = Icons.Rounded.Widgets,
-                            title = "Quick Remote widget",
-                            subtitle = widgetRemote?.name ?: "First favourite remote",
+                            title = "أداة الريموت السريع",
+                            subtitle = widgetRemote?.name ?: "أول جهاز تحكم مفضّل",
                             onClick = { open = true },
                         )
                         DropdownMenu(expanded = open, onDismissRequest = { open = false }) {
-                            DropdownMenuItem(text = { Text("First favourite remote") }, onClick = { open = false; repo.setWidgetRemoteId(null) })
+                            DropdownMenuItem(text = { Text("أول جهاز تحكم مفضّل") }, onClick = { open = false; repo.setWidgetRemoteId(null) })
                             for (remote in remotes) {
                                 DropdownMenuItem(text = { Text(remote.name) }, onClick = { open = false; repo.setWidgetRemoteId(remote.id) })
                             }
@@ -246,13 +246,13 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                     }
                 }
                 item {
-                    Footer("Add the Quick Remote widget from your home screen’s widget picker. Long-press any button in a remote to pin it to your home screen.")
+                    Footer("أضف أداة الريموت السريع من قائمة الأدوات في الشاشة الرئيسية. اضغط مطولاً على أي زر في جهاز التحكم لتثبيته على الشاشة الرئيسية.")
                 }
                 item {
                     SwitchSetting(
                         Icons.Rounded.SmartToy,
-                        "Allow automation apps",
-                        "Let apps such as Tasker or Home Assistant press buttons on your remotes.",
+                        "السماح لتطبيقات الأتمتة",
+                        "السماح لتطبيقات مثل Tasker وHome Assistant بالضغط على أزرار أجهزة التحكم.",
                         settings.allowAutomation,
                         repo::setAllowAutomation,
                     )
@@ -263,7 +263,7 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                             "-n ${BuildConfig.APPLICATION_ID}/.system.AutomationReceiver --es remote \"Living Room TV\" --es button \"Power\""
                         Column(Modifier.padding(horizontal = 16.dp)) {
                             Text(
-                                "Send a broadcast with the action below and the extras remote, button and (optionally) repeat:",
+                                "أرسل أمر البث التالي مع بيانات جهاز التحكم والزر وعدد مرات التكرار (اختياري):",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -277,20 +277,20 @@ fun SettingsScreen(onOpenDatabases: () -> Unit) {
                     }
                 }
 
-                item { SectionHeader("Library") }
+                item { SectionHeader("المكتبة") }
                 item {
-                    SettingItem(Icons.Rounded.FileOpen, "Import files", "Flipper .ir, IRDB .csv or a library backup (.json)", onClick = app::importFiles)
+                    SettingItem(Icons.Rounded.FileOpen, "استيراد ملفات", "ملفات Flipper بصيغة ‎.ir أو IRDB بصيغة ‎.csv أو نسخة احتياطية للمكتبة ‎(.json)", onClick = app::importFiles)
                 }
                 item {
                     SettingItem(
                         Icons.Rounded.Backup,
-                        "Back up library",
-                        "Save all remotes as a .json file you can import again later or on another device.",
+                        "نسخ احتياطي للمكتبة",
+                        "حفظ جميع أجهزة التحكم في ملف ‎.json لاستيراده لاحقاً أو على جهاز آخر.",
                         onClick = app::exportLibrary,
                     )
                 }
 
-                item { SectionHeader("About") }
+                item { SectionHeader("حول التطبيق") }
                 item {
                     SettingItem(
                         Icons.Rounded.Info,
