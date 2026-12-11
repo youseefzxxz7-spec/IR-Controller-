@@ -350,7 +350,7 @@ private fun Welcome(modifier: Modifier = Modifier) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
             )
-            val count = if (entries.isNotEmpty()) NumberFormat.getIntegerInstance().format(entries.size) else "thousands of"
+            val count = if (entries.isNotEmpty()) NumberFormat.getIntegerInstance().format(entries.size) else "الآلاف من"
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -401,7 +401,7 @@ fun AddRemoteSheet(onDismiss: () -> Unit) {
     val app = LocalAppController.current
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
-            Text("Add a remote", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
+            Text("إضافة جهاز تحكم", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
             SheetOption(Icons.Rounded.Explore, "البحث في قواعد البيانات عبر الإنترنت", "Flipper-IRDB, IRDB and your own sources") {
                 onDismiss(); app.openBrowse()
             }
