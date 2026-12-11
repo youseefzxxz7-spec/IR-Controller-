@@ -472,7 +472,7 @@ private fun SlotList(vm: LearnViewModel, modifier: Modifier = Modifier) {
             OutlinedTextField(
                 value = newSlot,
                 onValueChange = { newSlot = it },
-                placeholder = { Text("Add a button…") },
+                placeholder = { Text("إضافة زر…") },
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { vm.addSlot(newSlot); newSlot = "" }),
@@ -480,11 +480,11 @@ private fun SlotList(vm: LearnViewModel, modifier: Modifier = Modifier) {
             )
             Spacer(Modifier.width(8.dp))
             IconButton(onClick = { vm.addSlot(newSlot); newSlot = "" }, enabled = newSlot.isNotBlank()) {
-                Icon(Icons.Rounded.Add, "Add button")
+                Icon(Icons.Rounded.Add, "إضافة زر")
             }
         }
         Text(
-            "Tip: hold the remote about 1 cm from the end of the blaster. Undo a mistake by picking the button again.",
+            "نصيحة: قرّب الريموت إلى نحو 1 سم من طرف قطعة الأشعة. لتصحيح خطأ، اختر الزر مجدداً.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
