@@ -87,7 +87,7 @@ fun DatabaseSettingsScreen(onBack: () -> Unit) {
     var token by remember { mutableStateOf(container.secrets.read(SecretStore.GITHUB_TOKEN) ?: "") }
     var showToken by remember { mutableStateOf(false) }
     val isLoading = states.values.any { it is LoadState.Loading }
-    // Keeps "Updated … ago" current while the screen is open.
+    // Keeps "تم التحديث منذ …" current while the screen is open.
     val now by produceState(System.currentTimeMillis()) {
         while (true) {
             delay(30_000)
@@ -99,7 +99,7 @@ fun DatabaseSettingsScreen(onBack: () -> Unit) {
         topBar = {
             TopAppBar(
                 title = { Text("قواعد البيانات") },
-                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") } },
+                navigationIcon = { IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "رجوع") } },
             )
         },
     ) { padding ->
@@ -108,7 +108,7 @@ fun DatabaseSettingsScreen(onBack: () -> Unit) {
                 contentPadding = PaddingValues(top = padding.calculateTopPadding(), bottom = padding.calculateBottomPadding() + 24.dp),
                 modifier = Modifier.widthIn(max = 720.dp).fillMaxWidth(),
             ) {
-                item { SectionHeader("Sources") }
+                item { SectionHeader("المصادر") }
                 items(sources, key = { it.id }) { source ->
                     ListItem(
                         colors = ListItemDefaults.colors(containerColor = Color.Transparent),
@@ -140,22 +140,22 @@ fun DatabaseSettingsScreen(onBack: () -> Unit) {
                         Button(onClick = { showAdd = true }) {
                             Icon(Icons.Rounded.Add, null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Add GitHub repository")
+                            Text("إضافة مستودع GitHub")
                         }
                         FilledTonalButton(onClick = { scope.launch { database.refreshAll() } }, enabled = !isLoading) {
                             Icon(Icons.Rounded.Refresh, null)
                             Spacer(Modifier.width(8.dp))
-                            Text(if (isLoading) "Refreshing…" else "Refresh all")
+                            Text(if (isLoading) "جارٍ التحديث…" else "تحديث الكل")
                         }
                         OutlinedButton(onClick = {
                             database.clearCache()
-                            container.show(UiMessage("Cached indexes cleared"))
-                        }) { Text("Clear cache") }
+                            container.show(UiMessage("تم مسح الفهارس المخزنة"))
+                        }) { Text("مسح ذاكرة التخزين المؤقت") }
                     }
                 }
                 item {
                     Footer(
-                        "Indexes are cached on your device and refreshed every few days. Remote files are downloaded only when you open them.",
+                        "تُخزّن الفهارس على جهازك وتُحدّث كل بضعة أيام. ولا تُنزّل ملفات أجهزة التحكم إلا عند فتحها.",
                     )
                 }
 
@@ -165,11 +165,11 @@ fun DatabaseSettingsScreen(onBack: () -> Unit) {
                         OutlinedTextField(
                             value = token,
                             onValueChange = { token = it },
-                            label = { Text("Personal access token (optional)") },
+                            label = { Text("رمز الوصول الشخصي (اختياري)") },
                             leadingIcon = { Icon(Icons.Rounded.Key, null) },
                             trailingIcon = {
                                 IconButton(onClick = { showToken = !showToken }) {
-                                    Icon(if (showToken) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, if (showToken) "Hide token" else "Show token")
+                                    Icon(if (showToken) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility, if (showToken) "إخفاء الرمز" else "إظهار الرمز")
                                 }
                             },
                             visualTransformation = if (showToken) VisualTransformation.None else PasswordVisualTransformation(),
@@ -181,13 +181,13 @@ fun DatabaseSettingsScreen(onBack: () -> Unit) {
                             Spacer(Modifier.weight(1f))
                             TextButton(onClick = {
                                 container.secrets.write(SecretStore.GITHUB_TOKEN, token.trim().ifEmpty { null })
-                                container.show(UiMessage(if (token.isBlank()) "Token removed" else "Token saved"))
-                            }) { Text("Save token") }
+                                container.show(UiMessage(if (token.isBlank()) "تمت إزالة الرمز" else "تم حفظ الرمز"))
+                            }) { Text("حفظ الرمز") }
                         }
                         Text(
-                            "Indexes are fetched with GitHub’s public API, which allows 60 requests an hour without a token; " +
-                                "the app falls back to the jsDelivr mirror when the limit is reached. A token with no scopes raises the limit. " +
-                                "It is encrypted with a key kept in Android’s keystore.",
+                            "يتم جلب الفهارس عبر واجهة GitHub العامة، التي تسمح بـ 60 طلباً في الساعة دون رمز؛ " +
+                                "وعند بلوغ الحد، يستخدم التطبيق مرآة jsDelivr. ويرفع رمز الوصول غير المقيّد بنطاقات هذا الحد. " +
+                                "يتم تشفيره بمفتاح محفوظ في مخزن مفاتيح Android.",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -201,15 +201,15 @@ fun DatabaseSettingsScreen(onBack: () -> Unit) {
 }
 
 private fun status(source: DatabaseSource, state: LoadState?, now: Long): String = when (state) {
-    null -> if (source.isEnabled) "Not downloaded yet" else "Off"
-    LoadState.Loading -> "Downloading index…"
+    null -> if (source.isEnabled) "لم يتم التنزيل بعد" else "متوقف"
+    LoadState.Loading -> "جارٍ تنزيل الفهرس…"
     is LoadState.Loaded -> "Updated " + updatedAgo(state.fetchedAtMillis, now)
     is LoadState.Failed -> "Failed: ${state.message}"
 }
 
-/** "just now" for the first minute, where DateUtils would say "0 minutes ago"; then "5 minutes ago", "yesterday", … */
+/** "الآن" for the first minute, where DateUtils would say "منذ 0 دقيقة"; then "منذ 5 دقائق", "أمس", … */
 internal fun updatedAgo(fetchedAtMillis: Long, now: Long): CharSequence =
-    if (now - fetchedAtMillis < DateUtils.MINUTE_IN_MILLIS) "just now"
+    if (now - fetchedAtMillis < DateUtils.MINUTE_IN_MILLIS) "الآن"
     else DateUtils.getRelativeTimeSpanString(fetchedAtMillis, now, DateUtils.MINUTE_IN_MILLIS)
 
 /** Adds any GitHub repository of Flipper `.ir` or IRDB-style `.csv` files. */
@@ -227,7 +227,7 @@ private fun AddSourceDialog(onDismiss: () -> Unit) {
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Add database source") },
+        title = { Text("إضافة مصدر قاعدة بيانات") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(
@@ -236,7 +236,7 @@ private fun AddSourceDialog(onDismiss: () -> Unit) {
                 )
                 val suggestions = DatabaseRepository.suggestedSources.filter { it.id !in existingIds }
                 if (suggestions.isNotEmpty()) {
-                    Text("Suggestions", style = MaterialTheme.typography.labelLarge)
+                    Text("اقتراحات", style = MaterialTheme.typography.labelLarge)
                     for (suggestion in suggestions) {
                         SuggestionChip(
                             onClick = {
@@ -252,24 +252,24 @@ private fun AddSourceDialog(onDismiss: () -> Unit) {
                 }
                 OutlinedTextField(
                     value = repository, onValueChange = { repository = it },
-                    label = { Text("Repository") }, placeholder = { Text("owner/repo or GitHub URL") },
+                    label = { Text("المستودع") }, placeholder = { Text("owner/repo أو رابط GitHub") },
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
                     isError = repository.isNotBlank() && parsed == null,
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
                 )
                 OutlinedTextField(
                     value = name, onValueChange = { name = it },
-                    label = { Text("Display name") }, placeholder = { Text(parsed?.second ?: "My IR files") },
+                    label = { Text("الاسم المعروض") }, placeholder = { Text(parsed?.second ?: "ملفات الأشعة الخاصة بي") },
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     OutlinedTextField(
-                        value = branch, onValueChange = { branch = it }, label = { Text("Branch") },
+                        value = branch, onValueChange = { branch = it }, label = { Text("الفرع") },
                         singleLine = true, modifier = Modifier.weight(1f),
                     )
                     OutlinedTextField(
-                        value = folder, onValueChange = { folder = it }, label = { Text("Folder") },
-                        placeholder = { Text("Optional") }, singleLine = true, modifier = Modifier.weight(1f),
+                        value = folder, onValueChange = { folder = it }, label = { Text("المجلد") },
+                        placeholder = { Text("اختياري") }, singleLine = true, modifier = Modifier.weight(1f),
                     )
                 }
                 SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
@@ -295,7 +295,7 @@ private fun AddSourceDialog(onDismiss: () -> Unit) {
                     if (app.container.database.addSource(source)) {
                         app.container.show(UiMessage("Added ${source.name}. Downloading its index…"))
                     } else {
-                        app.container.show(UiMessage("That source is already in your list"))
+                        app.container.show(UiMessage("هذا المصدر موجود بالفعل في قائمتك"))
                     }
                     onDismiss()
                 },
