@@ -207,13 +207,13 @@ fun LearnScreen() {
                             )
                         }
                     } else {
-                        Text("Learn a new remote")
+                        Text("تعلّم جهاز تحكم جديد")
                     }
                 },
                 navigationIcon = {
                     if (vm.learning) {
                         IconButton(onClick = { if (vm.learnedCount > 0) confirmDiscard = true else vm.reset() }) {
-                            Icon(Icons.Rounded.Close, "Start over")
+                            Icon(Icons.Rounded.Close, "البدء من جديد")
                         }
                     }
                 },
@@ -221,7 +221,7 @@ fun LearnScreen() {
                     BlasterStatusButton()
                     if (vm.learning) {
                         TextButton(onClick = { vm.finish()?.let { app.openRemote(it.id) } }, enabled = vm.learnedCount > 0) {
-                            Text("Save")
+                            Text("حفظ")
                         }
                     }
                 },
@@ -238,11 +238,11 @@ fun LearnScreen() {
     if (confirmDiscard) {
         AlertDialog(
             onDismissRequest = { confirmDiscard = false },
-            title = { Text("Discard the buttons you’ve learned?") },
+            title = { Text("هل تريد تجاهل الأزرار التي تعلّمتها؟") },
             confirmButton = {
-                TextButton(onClick = { confirmDiscard = false; vm.reset() }) { Text("Discard", color = MaterialTheme.colorScheme.error) }
+                TextButton(onClick = { confirmDiscard = false; vm.reset() }) { Text("تجاهل", color = MaterialTheme.colorScheme.error) }
             },
-            dismissButton = { TextButton(onClick = { confirmDiscard = false }) { Text("Keep learning") } },
+            dismissButton = { TextButton(onClick = { confirmDiscard = false }) { Text("متابعة التعلّم") } },
         )
     }
 }
@@ -259,7 +259,7 @@ private fun Setup(vm: LearnViewModel) {
         ) {
             Icon(Icons.Rounded.WifiTethering, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(56.dp))
             Text(
-                "Can’t find your remote in the databases? Teach the app its buttons one by one using your ELK Smart blaster’s receiver.",
+                "لم تجد جهاز التحكم في قواعد البيانات؟ علّم التطبيق أزراره واحداً تلو الآخر باستخدام مستقبل قطعة ELK Smart.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -267,8 +267,8 @@ private fun Setup(vm: LearnViewModel) {
             OutlinedTextField(
                 value = vm.name,
                 onValueChange = { vm.name = it },
-                label = { Text("Name") },
-                placeholder = { Text("e.g. Bedroom Fan") },
+                label = { Text("الاسم") },
+                placeholder = { Text("مثال: مروحة غرفة النوم") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth(),
                 keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
@@ -276,19 +276,19 @@ private fun Setup(vm: LearnViewModel) {
             CategoryPicker(vm.category, { vm.category = it }, Modifier.fillMaxWidth())
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 OutlinedTextField(
-                    value = vm.brand, onValueChange = { vm.brand = it }, label = { Text("Brand (optional)") },
+                    value = vm.brand, onValueChange = { vm.brand = it }, label = { Text("العلامة التجارية (اختياري)") },
                     singleLine = true, modifier = Modifier.weight(1f),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                 )
                 OutlinedTextField(
-                    value = vm.model, onValueChange = { vm.model = it }, label = { Text("Model (optional)") },
+                    value = vm.model, onValueChange = { vm.model = it }, label = { Text("الطراز (اختياري)") },
                     singleLine = true, modifier = Modifier.weight(1f),
                 )
             }
             Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("Suggested buttons", style = MaterialTheme.typography.titleSmall)
+                Text("الأزرار المقترحة", style = MaterialTheme.typography.titleSmall)
                 Text(
-                    "Tap a button to leave it out if your remote doesn’t have it. You can add your own as you go.",
+                    "اضغط على الزر لإزالته إذا لم يكن موجوداً في الريموت. ويمكنك إضافة أزرار خاصة أثناء التعلّم.",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -311,14 +311,14 @@ private fun Setup(vm: LearnViewModel) {
                     Icon(Icons.Rounded.SensorsOff, null, tint = MaterialTheme.colorScheme.tertiary)
                     Spacer(Modifier.width(8.dp))
                     Text(
-                        "Connect your IR blaster to capture codes. You can still enter codes manually.",
+                        "وصّل قطعة الأشعة لالتقاط الأكواد. ويمكنك إدخال الأكواد يدوياً أيضاً.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.tertiary,
                     )
                 }
             }
             Button(onClick = vm::begin, enabled = vm.name.isNotBlank(), modifier = Modifier.fillMaxWidth()) {
-                Text("Start learning")
+                Text("بدء التعلّم")
                 Spacer(Modifier.width(8.dp))
                 Icon(Icons.AutoMirrored.Rounded.ArrowForward, null)
             }
@@ -360,18 +360,18 @@ private fun CaptureArea(vm: LearnViewModel, modifier: Modifier = Modifier) {
         Box(modifier.fillMaxWidth()) {
             EmptyState(
                 if (vm.learnedCount > 0) Icons.Rounded.TaskAlt else Icons.Rounded.RadioButtonUnchecked,
-                if (vm.learnedCount > 0) "All done" else "Pick a button",
+                if (vm.learnedCount > 0) "اكتمل التعلّم" else "اختر زراً",
                 if (vm.learnedCount > 0) {
                     "You learned ${vm.learnedCount} buttons. Save the remote, or pick a button to redo it."
                 } else {
-                    "Choose a button below to start learning."
+                    "اختر أحد الأزرار أدناه لبدء التعلّم."
                 },
             ) {
                 if (vm.learnedCount > 0) {
                     Button(onClick = { vm.finish()?.let { app.openRemote(it.id) } }) {
                         Icon(Icons.Rounded.CheckCircle, null)
                         Spacer(Modifier.width(8.dp))
-                        Text("Save remote")
+                        Text("حفظ جهاز التحكم")
                     }
                 }
             }
@@ -389,7 +389,7 @@ private fun CaptureArea(vm: LearnViewModel, modifier: Modifier = Modifier) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(Icons.Rounded.CheckCircle, null, tint = Color(0xFF2E9E5B))
                         Spacer(Modifier.width(8.dp))
-                        Text("Already learned", style = MaterialTheme.typography.titleSmall)
+                        Text("تم تعلّمه مسبقاً", style = MaterialTheme.typography.titleSmall)
                     }
                     SignalSummary(existing)
                 }
@@ -415,15 +415,15 @@ private fun CaptureArea(vm: LearnViewModel, modifier: Modifier = Modifier) {
             OutlinedButton(onClick = { vm.entering = !vm.entering }) {
                 Icon(if (vm.entering) Icons.Rounded.WifiTethering else Icons.Rounded.Numbers, null)
                 Spacer(Modifier.width(8.dp))
-                Text(if (vm.entering) "Learn instead" else "Enter code")
+                Text(if (vm.entering) "التعلّم بدلاً من ذلك" else "إدخال كود")
             }
             FilledTonalButton(onClick = vm::skipCurrent) {
                 Icon(Icons.Rounded.FastForward, null)
                 Spacer(Modifier.width(8.dp))
-                Text("Skip")
+                Text("تخطّي")
             }
             Button(onClick = vm::saveCurrent, enabled = (if (vm.entering) vm.entered else vm.captured) != null) {
-                Text("Save & next")
+                Text("حفظ والانتقال للتالي")
                 Spacer(Modifier.width(8.dp))
                 Icon(Icons.AutoMirrored.Rounded.ArrowForward, null)
             }
@@ -435,7 +435,7 @@ private fun CaptureArea(vm: LearnViewModel, modifier: Modifier = Modifier) {
 private fun SlotList(vm: LearnViewModel, modifier: Modifier = Modifier) {
     var newSlot by remember { mutableStateOf("") }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Text("Buttons", style = MaterialTheme.typography.titleSmall)
+        Text("الأزرار", style = MaterialTheme.typography.titleSmall)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             for (slot in vm.slots) {
                 val selected = slot.id == vm.currentSlotId
