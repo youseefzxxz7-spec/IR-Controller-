@@ -102,8 +102,8 @@ fun RemoteDetailScreen(remoteId: String, onBack: (() -> Unit)?) {
     val settings by container.settings.settings.collectAsStateWithLifecycle()
     val remote = remotes.firstOrNull { it.id == remoteId }
     if (remote == null) {
-        EmptyState(Icons.Rounded.SettingsRemote, "Remote not found", "It may have been deleted.") {
-            if (onBack != null) TextButton(onClick = onBack) { Text("Go back") }
+        EmptyState(Icons.Rounded.SettingsRemote, "لم يتم العثور على جهاز التحكم", "ربما تم حذفه.") {
+            if (onBack != null) TextButton(onClick = onBack) { Text("العودة") }
         }
         return
     }
@@ -132,35 +132,35 @@ fun RemoteDetailScreen(remoteId: String, onBack: (() -> Unit)?) {
                     )
                 },
                 navigationIcon = {
-                    if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "Back") }
+                    if (onBack != null) IconButton(onClick = onBack) { Icon(Icons.AutoMirrored.Rounded.ArrowBack, "رجوع") }
                 },
                 scrollBehavior = scrollBehavior,
                 actions = {
                     IconButton(onClick = { container.library.toggleFavorite(remote.id) }) {
                         Icon(
                             if (remote.isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                            if (remote.isFavorite) "Remove from favourites" else "Add to favourites",
+                            if (remote.isFavorite) "إزالة من المفضّلة" else "إضافة إلى المفضّلة",
                             tint = if (remote.isFavorite) androidx.compose.ui.graphics.Color(0xFFF5B400) else androidx.compose.material3.LocalContentColor.current,
                         )
                     }
                     BlasterStatusButton()
                     Box {
-                        IconButton(onClick = { addMenuOpen = true }) { Icon(Icons.Rounded.Add, "Add button") }
+                        IconButton(onClick = { addMenuOpen = true }) { Icon(Icons.Rounded.Add, "إضافة زر") }
                         DropdownMenu(expanded = addMenuOpen, onDismissRequest = { addMenuOpen = false }) {
                             DropdownMenuItem(
-                                text = { Text("Learn from remote") },
+                                text = { Text("التعلّم من الريموت") },
                                 leadingIcon = { Icon(Icons.Rounded.WifiTethering, null) },
                                 onClick = { addMenuOpen = false; app.addButton(remote.id, learn = true) },
                             )
                             DropdownMenuItem(
-                                text = { Text("Enter a code") },
+                                text = { Text("إدخال كود") },
                                 leadingIcon = { Icon(Icons.Rounded.Numbers, null) },
                                 onClick = { addMenuOpen = false; app.addButton(remote.id, learn = false) },
                             )
                         }
                     }
                     Box {
-                        IconButton(onClick = { menuOpen = true }) { Icon(Icons.Rounded.MoreVert, "More options") }
+                        IconButton(onClick = { menuOpen = true }) { Icon(Icons.Rounded.MoreVert, "خيارات إضافية") }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             RemoteMenuItems(
                                 remote = remote,
@@ -171,7 +171,7 @@ fun RemoteDetailScreen(remoteId: String, onBack: (() -> Unit)?) {
                             )
                             remote.origin?.url?.let { url ->
                                 DropdownMenuItem(
-                                    text = { Text("View source on GitHub") },
+                                    text = { Text("عرض المصدر على GitHub") },
                                     leadingIcon = { Icon(Icons.Rounded.Language, null) },
                                     onClick = { menuOpen = false; app.openUrl(url) },
                                 )
@@ -194,27 +194,27 @@ fun RemoteDetailScreen(remoteId: String, onBack: (() -> Unit)?) {
                             onClick = { container.settings.setRemoteDisplayMode(RemoteDisplayMode.KEYPAD) },
                             shape = SegmentedButtonDefaults.itemShape(0, 2),
                             icon = { Icon(Icons.Rounded.Dialpad, null, Modifier.size(18.dp)) },
-                        ) { Text("Remote") }
+                        ) { Text("جهاز التحكم") }
                         SegmentedButton(
                             selected = displayMode == RemoteDisplayMode.LIST,
                             onClick = { container.settings.setRemoteDisplayMode(RemoteDisplayMode.LIST) },
                             shape = SegmentedButtonDefaults.itemShape(1, 2),
                             icon = { Icon(Icons.AutoMirrored.Rounded.ViewList, null, Modifier.size(18.dp)) },
-                        ) { Text("Buttons") }
+                        ) { Text("الأزرار") }
                     }
                     Spacer(Modifier.width(8.dp))
                     FilledTonalIconButton(onClick = {
                         showFilter = !showFilter
                         if (!showFilter) filter = ""
                     }) {
-                        Icon(if (showFilter) Icons.Rounded.Close else Icons.Rounded.Search, if (showFilter) "Hide filter" else "Filter buttons")
+                        Icon(if (showFilter) Icons.Rounded.Close else Icons.Rounded.Search, if (showFilter) "إخفاء التصفية" else "تصفية الأزرار")
                     }
                 }
                 if (showFilter) {
                     OutlinedTextField(
                         value = filter,
                         onValueChange = { filter = it },
-                        placeholder = { Text("Filter buttons") },
+                        placeholder = { Text("تصفية الأزرار") },
                         leadingIcon = { Icon(Icons.Rounded.Search, null) },
                         singleLine = true,
                         shape = RoundedCornerShape(28.dp),
@@ -229,18 +229,18 @@ fun RemoteDetailScreen(remoteId: String, onBack: (() -> Unit)?) {
                 when {
                     remote.buttons.isEmpty() -> EmptyState(
                         Icons.Rounded.SettingsRemote,
-                        "No buttons yet",
-                        "Teach this remote its buttons with your IR blaster, or enter codes manually.",
+                        "لا توجد أزرار بعد",
+                        "علّم التطبيق أزرار هذا الريموت باستخدام قطعة الأشعة أو أدخل الأكواد يدوياً.",
                     ) {
                         Button(onClick = { app.addButton(remote.id, learn = true) }) {
                             Icon(Icons.Rounded.WifiTethering, null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Learn a button")
+                            Text("تعلّم زرّاً")
                         }
                         FilledTonalButton(onClick = { app.addButton(remote.id, learn = false) }) {
                             Icon(Icons.Rounded.Numbers, null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Enter a code")
+                            Text("إدخال كود")
                         }
                     }
                     displayMode == RemoteDisplayMode.KEYPAD -> KeypadView(remote, filter, padding.calculateBottomPadding())
@@ -278,7 +278,7 @@ private fun KeypadView(remote: IRRemote, filter: String, bottomPadding: androidx
             if (extra.isNotEmpty()) {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     if (filter.isEmpty() && extra.size != visible.size) {
-                        Text("More buttons", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text("المزيد من الأزرار", style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     ButtonGrid(extra, remote)
                 }
@@ -330,7 +330,7 @@ private fun ButtonList(remote: IRRemote, filter: String, bottomPadding: androidx
                 ListItem(
                     onClick = { actions.send(button) },
                     onLongClick = { menuOpen = true },
-                    onLongClickLabel = "More options",
+                    onLongClickLabel = "خيارات إضافية",
                     modifier = Modifier.animateItem(),
                     shapes = ListItemDefaults.segmentedShapes(index, visible.size),
                     colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
@@ -345,39 +345,39 @@ private fun ButtonList(remote: IRRemote, filter: String, bottomPadding: androidx
                             IconButton(onClick = { menuOpen = true }) { Icon(Icons.Rounded.MoreVert, "More options for ${button.displayName}") }
                             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                                 DropdownMenuItem(
-                                    text = { Text("Rename") },
+                                    text = { Text("إعادة التسمية") },
                                     leadingIcon = { Icon(Icons.Rounded.DriveFileRenameOutline, null) },
                                     onClick = { menuOpen = false; renaming = button },
                                 )
                                 DropdownMenuItem(
-                                    text = { Text("Edit code") },
+                                    text = { Text("تعديل الكود") },
                                     leadingIcon = { Icon(Icons.Rounded.Edit, null) },
                                     onClick = { menuOpen = false; app.editButton(remote.id, button.id) },
                                 )
                                 if (filter.isEmpty()) {
                                     if (index > 0) {
                                         DropdownMenuItem(
-                                            text = { Text("Move up") },
+                                            text = { Text("نقل للأعلى") },
                                             leadingIcon = { Icon(Icons.Rounded.ArrowUpward, null) },
                                             onClick = { menuOpen = false; app.container.library.moveButton(button.id, -1, remote.id) },
                                         )
                                     }
                                     if (index < visible.lastIndex) {
                                         DropdownMenuItem(
-                                            text = { Text("Move down") },
+                                            text = { Text("نقل للأسفل") },
                                             leadingIcon = { Icon(Icons.Rounded.ArrowDownward, null) },
                                             onClick = { menuOpen = false; app.container.library.moveButton(button.id, 1, remote.id) },
                                         )
                                     }
                                 }
                                 DropdownMenuItem(
-                                    text = { Text("Copy Pronto hex") },
+                                    text = { Text("نسخ كود Pronto Hex") },
                                     leadingIcon = { Icon(Icons.Rounded.Numbers, null) },
                                     onClick = { menuOpen = false; actions.copyPronto(button) },
                                 )
                                 HorizontalDivider()
                                 DropdownMenuItem(
-                                    text = { Text("Delete") },
+                                    text = { Text("حذف") },
                                     leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = MaterialTheme.colorScheme.error) },
                                     onClick = { menuOpen = false; actions.deleteButton(remote.id, button.id) },
                                 )
@@ -391,9 +391,9 @@ private fun ButtonList(remote: IRRemote, filter: String, bottomPadding: androidx
         var name by remember(button.id) { mutableStateOf(button.name) }
         AlertDialog(
             onDismissRequest = { renaming = null },
-            title = { Text("Rename button") },
+            title = { Text("إعادة تسمية الزر") },
             text = {
-                OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true, label = { Text("Name") })
+                OutlinedTextField(value = name, onValueChange = { name = it }, singleLine = true, label = { Text("الاسم") })
             },
             confirmButton = {
                 TextButton(
@@ -402,7 +402,7 @@ private fun ButtonList(remote: IRRemote, filter: String, bottomPadding: androidx
                         app.container.library.updateButton(button.copy(name = name.trim()), remote.id)
                         renaming = null
                     },
-                ) { Text("Rename") }
+                ) { Text("إعادة التسمية") }
             },
             dismissButton = { TextButton(onClick = { renaming = null }) { Text("إلغاء") } },
         )
