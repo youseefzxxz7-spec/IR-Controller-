@@ -404,7 +404,7 @@ private fun ButtonList(remote: IRRemote, filter: String, bottomPadding: androidx
                     },
                 ) { Text("Rename") }
             },
-            dismissButton = { TextButton(onClick = { renaming = null }) { Text("Cancel") } },
+            dismissButton = { TextButton(onClick = { renaming = null }) { Text("إلغاء") } },
         )
     }
 }
