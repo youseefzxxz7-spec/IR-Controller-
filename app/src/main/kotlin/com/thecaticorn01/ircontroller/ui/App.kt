@@ -48,6 +48,8 @@ import androidx.compose.ui.platform.Clipboard
 import androidx.compose.ui.platform.LocalClipboard
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.core.content.FileProvider
 import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.core.net.toUri
@@ -109,10 +111,10 @@ import java.io.File
 
 /** A top-level tab: its navigation graph and the graph's first screen. */
 enum class Tab(val label: String, val icon: ImageVector, val selectedIcon: ImageVector, val graph: Any, val start: Any) {
-    REMOTES("Remotes", Icons.Outlined.SettingsRemote, Icons.Rounded.SettingsRemote, RemotesGraph, LibraryRoute),
-    BROWSE("Browse", Icons.Outlined.Explore, Icons.Rounded.Explore, BrowseGraph, BrowseRoute),
-    LEARN("Learn", Icons.Outlined.WifiTethering, Icons.Rounded.WifiTethering, LearnGraph, LearnRoute),
-    SETTINGS("Settings", Icons.Outlined.Settings, Icons.Rounded.Settings, SettingsGraph, SettingsRoute),
+    REMOTES("أجهزة التحكم", Icons.Outlined.SettingsRemote, Icons.Rounded.SettingsRemote, RemotesGraph, LibraryRoute),
+    BROWSE("تصفّح", Icons.Outlined.Explore, Icons.Rounded.Explore, BrowseGraph, BrowseRoute),
+    LEARN("تعلّم", Icons.Outlined.WifiTethering, Icons.Rounded.WifiTethering, LearnGraph, LearnRoute),
+    SETTINGS("الإعدادات", Icons.Outlined.Settings, Icons.Rounded.Settings, SettingsGraph, SettingsRoute),
 }
 
 /** Which remote the new/edit details dialog is for. */
@@ -181,7 +183,7 @@ class AppController(
             if (summary.messages.isNotEmpty()) {
                 container.show(
                     UiMessage(
-                        if (summary.imported.isEmpty()) "Import failed" else "Imported with warnings",
+                        if (summary.imported.isEmpty()) "فشل الاستيراد" else "تم الاستيراد مع تحذيرات",
                         summary.messages.joinToString("\n"),
                         isAlert = true,
                     ),
@@ -221,7 +223,7 @@ class AppController(
 
     fun pinRemote(remote: IRRemote) {
         if (!ShortcutPublisher.pinRemote(context, remote)) {
-            container.show(UiMessage("Your launcher doesn’t support pinned shortcuts"))
+            container.show(UiMessage("الشاشة الرئيسية لا تدعم الاختصارات المثبّتة"))
         }
     }
 
@@ -257,8 +259,8 @@ fun App(incoming: Flow<IncomingAction>) {
         if (uri != null && content != null) {
             scope.launch {
                 runCatching { container.library.writeDocument(uri, content) }
-                    .onSuccess { container.show(UiMessage("Exported")) }
-                    .onFailure { container.showError(it, "Export failed") }
+                    .onSuccess { container.show(UiMessage("تم التصدير")) }
+                    .onFailure { container.showError(it, "فشل التصدير") }
             }
         }
     }
@@ -281,7 +283,7 @@ fun App(incoming: Flow<IncomingAction>) {
                 val button = remote.buttons.firstOrNull { it.id == buttonId } ?: return
                 container.library.deleteButton(buttonId, remoteId)
                 scope.launch {
-                    val result = snackbarHostState.showSnackbar("Deleted “${button.displayName}”", "Undo", duration = SnackbarDuration.Short)
+                    val result = snackbarHostState.showSnackbar("Deleted “${button.displayName}”", "تراجع", duration = SnackbarDuration.Short)
                     if (result == androidx.compose.material3.SnackbarResult.ActionPerformed) {
                         val index = remote.buttons.indexOfFirst { it.id == buttonId }
                         container.library.modify(remoteId) { current ->
@@ -294,7 +296,7 @@ fun App(incoming: Flow<IncomingAction>) {
             }
             override fun pinButton(remote: IRRemote, button: IRButton) {
                 if (!ShortcutPublisher.pinButton(context, remote, button)) {
-                    container.show(UiMessage("Your launcher doesn’t support pinned shortcuts"))
+                    container.show(UiMessage("الشاشة الرئيسية لا تدعم الاختصارات المثبّتة"))
                 }
             }
             override val hapticsEnabled: Boolean = settings.haptics
@@ -327,10 +329,10 @@ fun App(incoming: Flow<IncomingAction>) {
     }
     val loadError by container.library.loadError.collectAsStateWithLifecycle()
     LaunchedEffect(loadError) {
-        loadError?.let { container.show(UiMessage("Your remotes couldn’t be loaded", it, isAlert = true)) }
+        loadError?.let { container.show(UiMessage("تعذّر تحميل أجهزة التحكم", it, isAlert = true)) }
     }
 
-    CompositionLocalProvider(LocalAppController provides controller, LocalRemoteActions provides actions) {
+    CompositionLocalProvider(LocalAppController provides controller, LocalRemoteActions provides actions, LocalLayoutDirection provides LayoutDirection.Rtl) {
         BoxWithConstraints(Modifier.fillMaxSize()) {
             val expanded = maxWidth >= 840.dp
             SideEffect { controller.isExpanded = expanded }
@@ -385,7 +387,7 @@ fun App(incoming: Flow<IncomingAction>) {
         alert?.let { message ->
             AlertDialog(
                 onDismissRequest = { alert = null },
-                confirmButton = { TextButton(onClick = { alert = null }) { Text("OK") } },
+                confirmButton = { TextButton(onClick = { alert = null }) { Text("حسناً") } },
                 title = { Text(message.title) },
                 text = { Text(message.message) },
             )
