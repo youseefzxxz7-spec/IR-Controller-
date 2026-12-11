@@ -126,7 +126,7 @@ fun RemoteButton(
                     interactionSource = interaction,
                     indication = androidx.compose.material3.ripple(),
                     role = Role.Button,
-                    onLongClickLabel = "More actions",
+                    onLongClickLabel = "إجراءات إضافية",
                     onLongClick = {
                         if (actions.hapticsEnabled) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         menuOpen = true
@@ -155,12 +155,12 @@ fun RemoteButton(
             )
             HorizontalDivider()
             DropdownMenuItem(
-                text = { Text("Send") },
+                text = { Text("إرسال") },
                 leadingIcon = { Icon(Icons.Rounded.SettingsRemote, null) },
                 onClick = { menuOpen = false; actions.send(button) },
             )
             DropdownMenuItem(
-                text = { Text("Send as long press") },
+                text = { Text("إرسال كضغطة مطوّلة") },
                 leadingIcon = { Icon(Icons.Rounded.TouchApp, null) },
                 onClick = { menuOpen = false; actions.send(button, extraRepeats = 5) },
             )
@@ -171,18 +171,18 @@ fun RemoteButton(
             )
             if (remote != null) {
                 DropdownMenuItem(
-                    text = { Text("Add to home screen") },
+                    text = { Text("إضافة إلى الشاشة الرئيسية") },
                     leadingIcon = { Icon(Icons.AutoMirrored.Rounded.AddToHomeScreen, null) },
                     onClick = { menuOpen = false; actions.pinButton(remote, button) },
                 )
                 HorizontalDivider()
                 DropdownMenuItem(
-                    text = { Text("Edit button") },
+                    text = { Text("تعديل الزر") },
                     leadingIcon = { Icon(Icons.Rounded.Edit, null) },
                     onClick = { menuOpen = false; actions.editButton(remote.id, button.id) },
                 )
                 DropdownMenuItem(
-                    text = { Text("Delete button") },
+                    text = { Text("حذف الزر") },
                     leadingIcon = { Icon(Icons.Rounded.Delete, null) },
                     onClick = { menuOpen = false; actions.deleteButton(remote.id, button.id) },
                 )
