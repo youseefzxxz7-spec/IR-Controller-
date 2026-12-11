@@ -77,7 +77,7 @@ fun CategoryPicker(category: DeviceCategory, onChange: (DeviceCategory) -> Unit,
             value = category.displayName,
             onValueChange = {},
             readOnly = true,
-            label = { Text("Device type") },
+            label = { Text("نوع الجهاز") },
             leadingIcon = { Icon(category.icon, null) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded) },
             modifier = Modifier.fillMaxWidth().menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable),
@@ -150,7 +150,7 @@ fun RemoteInfoDialog(target: RemoteInfoTarget, onDismiss: () -> Unit) {
                 },
             ) { Text(if (existing == null) "Create" else "Save") }
         },
-        dismissButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text("إلغاء") } },
     )
 }
 
@@ -195,7 +195,7 @@ fun ButtonEditorScreen(remoteId: String, buttonId: String?, startInLearnMode: Bo
         topBar = {
             TopAppBar(
                 title = { Text(if (existing == null) "Add button" else "Edit button") },
-                navigationIcon = { IconButton(onClick = onDone) { Icon(Icons.Rounded.Close, "Cancel") } },
+                navigationIcon = { IconButton(onClick = onDone) { Icon(Icons.Rounded.Close, "إلغاء") } },
                 actions = {
                     TextButton(onClick = ::save, enabled = canSave) { Text(if (existing == null) "Add" else "Save") }
                 },
