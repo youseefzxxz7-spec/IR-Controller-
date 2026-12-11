@@ -107,26 +107,26 @@ fun RemoteInfoDialog(target: RemoteInfoTarget, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         icon = { CategoryBadge(category, size = 48.dp) },
-        title = { Text(if (existing == null) "New remote" else "Remote details") },
+        title = { Text(if (existing == null) "جهاز تحكم جديد" else "تفاصيل جهاز التحكم") },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(
-                    value = name, onValueChange = { name = it }, label = { Text("Name") },
-                    placeholder = { Text("Living Room TV") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
+                    value = name, onValueChange = { name = it }, label = { Text("الاسم") },
+                    placeholder = { Text("تلفزيون غرفة المعيشة") }, singleLine = true, modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                 )
                 CategoryPicker(category, { category = it })
                 OutlinedTextField(
-                    value = brand, onValueChange = { brand = it }, label = { Text("Brand (optional)") },
+                    value = brand, onValueChange = { brand = it }, label = { Text("العلامة التجارية (اختياري)") },
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
                     keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
                 )
                 OutlinedTextField(
-                    value = model, onValueChange = { model = it }, label = { Text("Model (optional)") },
+                    value = model, onValueChange = { model = it }, label = { Text("الطراز (اختياري)") },
                     singleLine = true, modifier = Modifier.fillMaxWidth(),
                 )
                 OutlinedTextField(
-                    value = notes, onValueChange = { notes = it }, label = { Text("Notes (optional)") },
+                    value = notes, onValueChange = { notes = it }, label = { Text("ملاحظات (اختياري)") },
                     minLines = 2, maxLines = 5, modifier = Modifier.fillMaxWidth(),
                 )
             }
@@ -148,7 +148,7 @@ fun RemoteInfoDialog(target: RemoteInfoTarget, onDismiss: () -> Unit) {
                     }
                     onDismiss()
                 },
-            ) { Text(if (existing == null) "Create" else "Save") }
+            ) { Text(if (existing == null) "إنشاء" else "حفظ") }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("إلغاء") } },
     )
@@ -163,8 +163,8 @@ fun ButtonEditorScreen(remoteId: String, buttonId: String?, startInLearnMode: Bo
     val remote = remotes.firstOrNull { it.id == remoteId }
     val existing = buttonId?.let { id -> remote?.buttons?.firstOrNull { it.id == id } }
     if (remote == null || (buttonId != null && existing == null)) {
-        EmptyState(Icons.Rounded.SettingsRemote, "Not found", "This remote or button no longer exists.") {
-            TextButton(onClick = onDone) { Text("Go back") }
+        EmptyState(Icons.Rounded.SettingsRemote, "غير موجود", "جهاز التحكم أو الزر لم يعد موجوداً.") {
+            TextButton(onClick = onDone) { Text("العودة") }
         }
         return
     }
@@ -194,10 +194,10 @@ fun ButtonEditorScreen(remoteId: String, buttonId: String?, startInLearnMode: Bo
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(if (existing == null) "Add button" else "Edit button") },
+                title = { Text(if (existing == null) "إضافة زر" else "Edit button") },
                 navigationIcon = { IconButton(onClick = onDone) { Icon(Icons.Rounded.Close, "إلغاء") } },
                 actions = {
-                    TextButton(onClick = ::save, enabled = canSave) { Text(if (existing == null) "Add" else "Save") }
+                    TextButton(onClick = ::save, enabled = canSave) { Text(if (existing == null) "إضافة" else "حفظ") }
                 },
             )
         },
@@ -214,8 +214,8 @@ fun ButtonEditorScreen(remoteId: String, buttonId: String?, startInLearnMode: Bo
                 OutlinedTextField(
                     value = name,
                     onValueChange = { name = it },
-                    label = { Text("Button name") },
-                    placeholder = { Text("e.g. Power") },
+                    label = { Text("اسم الزر") },
+                    placeholder = { Text("مثال: التشغيل") },
                     singleLine = true,
                     textStyle = MaterialTheme.typography.titleMedium,
                     modifier = Modifier.fillMaxWidth(),
@@ -234,7 +234,7 @@ fun ButtonEditorScreen(remoteId: String, buttonId: String?, startInLearnMode: Bo
                         onClick = { learnMode = true },
                         shape = SegmentedButtonDefaults.itemShape(0, 2),
                         icon = { Icon(Icons.Rounded.WifiTethering, null) },
-                    ) { Text("Learn from remote") }
+                    ) { Text("التعلّم من الريموت") }
                     SegmentedButton(
                         selected = !learnMode,
                         onClick = { learnMode = false },
@@ -245,12 +245,12 @@ fun ButtonEditorScreen(remoteId: String, buttonId: String?, startInLearnMode: Bo
                 if (learnMode) {
                     if (existing != null && learned == null) {
                         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                            Text("Current code", style = MaterialTheme.typography.titleSmall)
+                            Text("الكود الحالي", style = MaterialTheme.typography.titleSmall)
                             SignalSummary(existing.signal)
                         }
                     }
                     SignalCapture(
-                        buttonName = name.ifBlank { "the button" },
+                        buttonName = name.ifBlank { "الزر" },
                         onSignal = { learned = it },
                         autoStart = existing == null,
                     )
@@ -259,14 +259,14 @@ fun ButtonEditorScreen(remoteId: String, buttonId: String?, startInLearnMode: Bo
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     if (signal != null) {
-                        FilledTonalButton(onClick = { actions.send(IRButton(name = name.ifBlank { "Test" }, signal = signal)) }) {
+                        FilledTonalButton(onClick = { actions.send(IRButton(name = name.ifBlank { "اختبار" }, signal = signal)) }) {
                             Icon(Icons.Rounded.SettingsRemote, null)
                             Spacer(Modifier.width(8.dp))
-                            Text("Test")
+                            Text("اختبار")
                         }
                     }
                     Spacer(Modifier.weight(1f))
-                    Button(onClick = ::save, enabled = canSave) { Text(if (existing == null) "Add button" else "Save") }
+                    Button(onClick = ::save, enabled = canSave) { Text(if (existing == null) "إضافة زر" else "حفظ") }
                 }
             }
         }
