@@ -113,7 +113,7 @@ private fun RemoteList(remotes: List<IRRemote>, selectedId: String?, onOpen: (IR
         modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection),
         topBar = {
             LargeFlexibleTopAppBar(
-                title = { Text("My Remotes") },
+                title = { Text("أجهزة التحكم الخاصة بي") },
                 subtitle = {
                     if (remotes.isNotEmpty()) {
                         val favorites = remotes.count { it.isFavorite }
@@ -124,10 +124,10 @@ private fun RemoteList(remotes: List<IRRemote>, selectedId: String?, onOpen: (IR
                 actions = {
                     BlasterStatusButton()
                     Box {
-                        IconButton(onClick = { menuOpen = true }) { Icon(Icons.Rounded.MoreVert, "More options") }
+                        IconButton(onClick = { menuOpen = true }) { Icon(Icons.Rounded.MoreVert, "خيارات إضافية") }
                         DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
                             DropdownMenuItem(
-                                text = { Text("New empty remote") },
+                                text = { Text("جهاز تحكم فارغ جديد") },
                                 leadingIcon = { Icon(Icons.AutoMirrored.Rounded.NoteAdd, null) },
                                 onClick = { menuOpen = false; app.remoteInfo = RemoteInfoTarget.New },
                             )
@@ -152,7 +152,7 @@ private fun RemoteList(remotes: List<IRRemote>, selectedId: String?, onOpen: (IR
                 ExtendedFloatingActionButton(
                     onClick = { app.showAddRemote = true },
                     icon = { Icon(Icons.Rounded.Add, null) },
-                    text = { Text("Add remote") },
+                    text = { Text("إضافة جهاز تحكم") },
                 )
             }
         },
@@ -212,7 +212,7 @@ private fun RemoteRow(
                     IconButton(onClick = { library.toggleFavorite(remote.id) }) {
                         Icon(
                             if (remote.isFavorite) Icons.Rounded.Star else Icons.Rounded.StarBorder,
-                            contentDescription = if (remote.isFavorite) "Remove from favourites" else "Add to favourites",
+                            contentDescription = if (remote.isFavorite) "إزالة من المفضّلة" else "إضافة إلى المفضّلة",
                             tint = if (remote.isFavorite) androidx.compose.ui.graphics.Color(0xFFF5B400) else MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
@@ -251,18 +251,18 @@ fun RemoteMenuItems(
     val context = LocalContext.current
     if (showFavorite) {
         DropdownMenuItem(
-            text = { Text(if (remote.isFavorite) "Remove from favourites" else "Add to favourites") },
+            text = { Text(if (remote.isFavorite) "إزالة من المفضّلة" else "إضافة إلى المفضّلة") },
             leadingIcon = { Icon(if (remote.isFavorite) Icons.Rounded.StarBorder else Icons.Rounded.Star, null) },
             onClick = { onDismiss(); library.toggleFavorite(remote.id) },
         )
     }
     DropdownMenuItem(
-        text = { Text("Edit details") },
+        text = { Text("تعديل التفاصيل") },
         leadingIcon = { Icon(Icons.Rounded.Edit, null) },
         onClick = { onDismiss(); app.remoteInfo = RemoteInfoTarget.Edit(remote.id) },
     )
     DropdownMenuItem(
-        text = { Text("Duplicate") },
+        text = { Text("إنشاء نسخة") },
         leadingIcon = { Icon(Icons.Rounded.ContentCopy, null) },
         onClick = { onDismiss(); library.duplicate(remote.id)?.let { app.openRemote(it.id) } },
     )
@@ -278,7 +278,7 @@ fun RemoteMenuItems(
     )
     if (com.thecaticorn01.ircontroller.system.ShortcutPublisher.canPin(context)) {
         DropdownMenuItem(
-            text = { Text("Add to home screen") },
+            text = { Text("إضافة إلى الشاشة الرئيسية") },
             leadingIcon = { Icon(Icons.AutoMirrored.Rounded.AddToHomeScreen, null) },
             onClick = { onDismiss(); app.pinRemote(remote) },
         )
@@ -286,21 +286,21 @@ fun RemoteMenuItems(
     if (canMoveUp || canMoveDown) HorizontalDivider()
     if (canMoveUp) {
         DropdownMenuItem(
-            text = { Text("Move up") },
+            text = { Text("نقل للأعلى") },
             leadingIcon = { Icon(Icons.Rounded.ArrowUpward, null) },
             onClick = { onDismiss(); library.move(remote.id, -1) },
         )
     }
     if (canMoveDown) {
         DropdownMenuItem(
-            text = { Text("Move down") },
+            text = { Text("نقل للأسفل") },
             leadingIcon = { Icon(Icons.Rounded.ArrowDownward, null) },
             onClick = { onDismiss(); library.move(remote.id, 1) },
         )
     }
     HorizontalDivider()
     DropdownMenuItem(
-        text = { Text("Delete") },
+        text = { Text("حذف") },
         leadingIcon = { Icon(Icons.Rounded.Delete, null, tint = MaterialTheme.colorScheme.error) },
         onClick = { onDismiss(); onDelete() },
     )
@@ -313,14 +313,14 @@ fun DeleteRemoteDialog(remote: IRRemote, onDismiss: () -> Unit, onDeleted: () ->
         onDismissRequest = onDismiss,
         icon = { Icon(Icons.Rounded.Delete, null) },
         title = { Text("Delete “${remote.name}”?") },
-        text = { Text("This removes the remote and all of its buttons from your library.") },
+        text = { Text("سيؤدي ذلك إلى إزالة جهاز التحكم وجميع أزراره من مكتبتك.") },
         confirmButton = {
             TextButton(onClick = {
                 onDismiss()
                 if (app.selectedRemoteId == remote.id) app.selectedRemoteId = null
                 app.container.library.delete(remote.id)
                 onDeleted()
-            }) { Text("Delete", color = MaterialTheme.colorScheme.error) }
+            }) { Text("حذف", color = MaterialTheme.colorScheme.error) }
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text("إلغاء") } },
     )
@@ -339,13 +339,13 @@ private fun Welcome(modifier: Modifier = Modifier) {
         ) {
             Icon(Icons.Rounded.SettingsRemote, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(72.dp))
             Text(
-                "Your phone is now a remote",
+                "هاتفك أصبح جهاز تحكم",
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 textAlign = TextAlign.Center,
             )
             Text(
-                "Control TVs, projectors, air conditioners and more with your ELK Smart USB-C IR blaster.",
+                "تحكم بالتلفزيونات وأجهزة العرض والمكيفات وغيرها باستخدام قطعة ELK Smart USB-C للأشعة تحت الحمراء.",
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 textAlign = TextAlign.Center,
@@ -357,19 +357,19 @@ private fun Welcome(modifier: Modifier = Modifier) {
                 maxItemsInEachRow = 3,
             ) {
                 WelcomeCard(
-                    "Find your remote",
+                    "ابحث عن جهاز التحكم",
                     "Search $count remotes from Flipper-IRDB and IRDB, try them, and add them in one tap.",
                     Icons.Rounded.Explore,
                     Modifier.weight(1f).widthIn(min = 200.dp),
                 ) { app.openBrowse() }
                 WelcomeCard(
-                    "Learn a remote",
-                    "Point your existing remote at the blaster and teach the app each button.",
+                    "تعلّم جهاز تحكم",
+                    "وجّه الريموت الحالي نحو قطعة الأشعة وعلّم التطبيق كل زر.",
                     Icons.Rounded.WifiTethering,
                     Modifier.weight(1f).widthIn(min = 200.dp),
                 ) { app.openLearn() }
                 WelcomeCard(
-                    "Import a file",
+                    "استيراد ملف",
                     "Open Flipper Zero .ir files, IRDB .csv files or a library backup.",
                     Icons.Rounded.FileOpen,
                     Modifier.weight(1f).widthIn(min = 200.dp),
@@ -378,7 +378,7 @@ private fun Welcome(modifier: Modifier = Modifier) {
             TextButton(onClick = { app.remoteInfo = RemoteInfoTarget.New }) {
                 Icon(Icons.AutoMirrored.Rounded.NoteAdd, null)
                 Spacer(Modifier.width(8.dp))
-                Text("Create an empty remote")
+                Text("إنشاء جهاز تحكم فارغ")
             }
         }
     }
@@ -402,13 +402,13 @@ fun AddRemoteSheet(onDismiss: () -> Unit) {
     ModalBottomSheet(onDismissRequest = onDismiss) {
         Column(Modifier.fillMaxWidth().padding(bottom = 24.dp)) {
             Text("Add a remote", style = MaterialTheme.typography.titleLarge, modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp))
-            SheetOption(Icons.Rounded.Explore, "Find in online databases", "Flipper-IRDB, IRDB and your own sources") {
+            SheetOption(Icons.Rounded.Explore, "البحث في قواعد البيانات عبر الإنترنت", "Flipper-IRDB, IRDB and your own sources") {
                 onDismiss(); app.openBrowse()
             }
-            SheetOption(Icons.Rounded.WifiTethering, "Learn a new remote", "Capture buttons from a physical remote") {
+            SheetOption(Icons.Rounded.WifiTethering, "تعلّم جهاز تحكم جديد", "التقاط الأزرار من الريموت الأصلي") {
                 onDismiss(); app.openLearn()
             }
-            SheetOption(Icons.AutoMirrored.Rounded.NoteAdd, "Create an empty remote", "Add buttons later by learning or entering codes") {
+            SheetOption(Icons.AutoMirrored.Rounded.NoteAdd, "إنشاء جهاز تحكم فارغ", "أضف الأزرار لاحقاً بالتعلّم أو بإدخال الأكواد") {
                 onDismiss(); app.remoteInfo = RemoteInfoTarget.New
             }
             SheetOption(Icons.Rounded.FileOpen, "استيراد ملفات", "ملفات Flipper بصيغة ‎.ir أو IRDB بصيغة ‎.csv أو نسخة احتياطية للمكتبة ‎(.json)") {
